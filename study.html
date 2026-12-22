@@ -1466,15 +1466,41 @@
   </style>
   <link rel="stylesheet" href="./css/pages/floating-background.css">
   <link rel="stylesheet" href="./css/study-transparent.css">
+  <link rel="stylesheet" href="./css/preloader.css" />
+  <script>try { if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen"); } catch (e) { }</script>
 </head>
 
 <body class="study has-floating-bg">
+  <div class="page-transition-curtain" id="page-curtain">
+    <div aria-hidden="true" class="glass-shutter-grid">
+      <div class="glass-shutter-pane"></div>
+      <div class="glass-shutter-pane"></div>
+      <div class="glass-shutter-pane"></div>
+      <div class="glass-shutter-pane"></div>
+      <div class="glass-shutter-pane"></div>
+      <div class="glass-shutter-pane"></div>
+      <div class="glass-shutter-pane"></div>
+    </div>
+    <div aria-hidden="true" class="glass-horizon-laser" id="glass-horizon-laser"></div>
+    <div class="glass-loader-core" id="glass-loader-core">
+      <div aria-hidden="true" class="glass-optical-ring"></div>
+      <span class="glass-core-badge">OPTICAL LIDAR LENS // CALIBRATING</span>
+      <img class="loader-brand-logo" alt="GeoProcess Consulting Logo" src="./assets/brand/Remove BG.png" />
+      <div class="loader-percent-giant" id="loader-percent">000%</div>
+      <div class="loader-telemetry" id="loader-status">SYNCHRONIZING POINT-CLOUD TELEMETRY</div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/preloader.js"></script>
+
   <canvas id="lidar-canvas" aria-hidden="true"></canvas>
   <div class="spatial-grid-overlay" aria-hidden="true"></div>
   <a class="skip-link" href="#learn">Skip to content</a>
   <header class="site-nav">
     <div class="container nav-inner">
-      <a class="brand" href="./index.html" aria-label="GeoProcess Consulting home">
+      <a class="brand" href="./index" aria-label="GeoProcess Consulting home">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" />
           <circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" />
@@ -1487,29 +1513,29 @@
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
-            <li><a href="./index.html">Home</a></li>
-            <li><a href="./about.html">About</a></li>
+            <li><a href="./index">Home</a></li>
+            <li><a href="./about">About</a></li>
             <li class="nav-service-menu">
-              <div class="nav-service-row"><a href="./services.html">Services</a><button class="nav-service-toggle"
+              <div class="nav-service-row"><a href="./services">Services</a><button class="nav-service-toggle"
                   type="button" aria-label="Show individual service pages" aria-expanded="false"
                   aria-controls="nav-service-submenu">▾</button></div>
               <ul class="nav-service-submenu" id="nav-service-submenu">
-                <li><a href="./lidar.html">LiDAR Processing</a></li>
-                <li><a href="./photogrammetry.html">Photogrammetry</a></li>
-                <li><a href="./gis.html">GIS Mapping</a></li>
-                <li><a href="./webgis.html">WebGIS</a></li>
-                <li><a href="./cad.html">CAD Conversion</a></li>
-                <li><a href="./bim.html">BIM / Scan-to-BIM</a></li>
-                <li><a href="./mobile-mapping.html">Mobile Mapping</a></li>
-                <li><a href="./3d-mapping.html">3D Mapping</a></li>
+                <li><a href="./lidar">LiDAR Processing</a></li>
+                <li><a href="./photogrammetry">Photogrammetry</a></li>
+                <li><a href="./gis">GIS Mapping</a></li>
+                <li><a href="./webgis">WebGIS</a></li>
+                <li><a href="./cad">CAD Conversion</a></li>
+                <li><a href="./bim">BIM / Scan-to-BIM</a></li>
+                <li><a href="./mobile-mapping">Mobile Mapping</a></li>
+                <li><a href="./3d-mapping">3D Mapping</a></li>
               </ul>
             </li>
-            <li><a href="./projects.html">Projects</a></li>
-            <li><a href="./videos.html">Videos</a></li>
-            <li><a class="active" href="/study.html">Study</a></li>
+            <li><a href="./projects">Projects</a></li>
+            <li><a href="./videos">Videos</a></li>
+            <li><a class="active" href="/study">Study</a></li>
             <li><a href="/#faqs">FAQs</a></li>
             <li><a href="contact#project-enquiry">Contact</a></li>
-            <li><a class="nav-cta" href="./booking.html">Book Consultation <span aria-hidden="true">↗</span></a></li>
+            <li><a class="nav-cta" href="./booking">Book Consultation <span aria-hidden="true">↗</span></a></li>
           </ul>
         </nav>
       </div>
@@ -88295,7 +88321,7 @@
         <div>
           <h2 id="cta-title">Have data that needs this done?</h2>
           <p>GeoProcess Consulting does this work every day. Tell us what you have and what you need from it.</p>
-          <a class="btn-main" href="booking.html">Book a consultation</a>
+          <a class="btn-main" href="booking">Book a consultation</a>
         </div>
         <ul>
           <li>LiDAR data processing and classification</li>
@@ -88332,11 +88358,11 @@
       <div>
         <div class="footer-title">Explore</div>
         <ul class="footer-list">
-          <li><a href="./index.html">Home</a></li>
-          <li><a href="./services.html">Services</a></li>
-          <li><a href="./projects.html">Projects</a></li>
-          <li><a href="./videos.html">Videos</a></li>
-          <li><a href="/study.html">Study Hub</a></li>
+          <li><a href="./index">Home</a></li>
+          <li><a href="./services">Services</a></li>
+          <li><a href="./projects">Projects</a></li>
+          <li><a href="./videos">Videos</a></li>
+          <li><a href="/study">Study Hub</a></li>
           <li><a href="/#faqs">FAQs</a></li>
         </ul>
       </div>
@@ -88349,7 +88375,7 @@
           <li><a href="https://www.linkedin.com/company/geoprocess-consulting" target="_blank"
               rel="noopener noreferrer">LinkedIn ·
               GeoProcess Consulting</a></li>
-          <li><a href="./booking.html">Schedule a consultation ↗</a></li>
+          <li><a href="./booking">Schedule a consultation ↗</a></li>
         </ul>
       </div>
     </div>
@@ -88361,7 +88387,7 @@
   <script>
     (function () {
       'use strict';
-      var $ = function (s, r) {return (r || document).querySelector(s)}, $$ = function (s, r) {return Array.prototype.slice.call((r || document).querySelectorAll(s))};
+      var $ = function (s, r) { return (r || document).querySelector(s) }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)) };
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* ---------- layout vars ---------- */
@@ -88382,17 +88408,17 @@
           return [a[0] + (b[0] - a[0]) * f | 0, a[1] + (b[1] - a[1]) * f | 0, a[2] + (b[2] - a[2]) * f | 0]
         }
         var NX = 120, NZ = 80, pts = [], i, j;
-        function ht(x, z) {return .5 + .26 * Math.sin(x * 1.7 + .6) * Math.cos(z * 1.3) + .16 * Math.sin(x * 3.4 + z * 2.6) + .09 * Math.sin(x * 7.1 - z * 5.3) + .2 * Math.exp(-((x - .35) * (x - .35) + (z + .1) * (z + .1)) * 5)}
+        function ht(x, z) { return .5 + .26 * Math.sin(x * 1.7 + .6) * Math.cos(z * 1.3) + .16 * Math.sin(x * 3.4 + z * 2.6) + .09 * Math.sin(x * 7.1 - z * 5.3) + .2 * Math.exp(-((x - .35) * (x - .35) + (z + .1) * (z + .1)) * 5) }
         for (i = 0; i < NX; i++)for (j = 0; j < NZ; j++) {
           var x = (i / (NX - 1)) * 2 - 1, z = (j / (NZ - 1)) * 2 - 1; x += (Math.sin(i * 12.9 + j * 78.2) * .5) * .006; z += (Math.sin(i * 39.3 + j * 11.1) * .5) * .006;
           var h = Math.max(0, Math.min(1, (ht(x * 1.6, z * 1.6) - .15) / .95)), c = col(h);
-          pts.push({x: x, z: z, h: h, r: c[0], g: c[1], b: c[2]});
+          pts.push({ x: x, z: z, h: h, r: c[0], g: c[1], b: c[2] });
         }
         var W = 0, H = 0, dpr = 1, ang = -.5, tx = 0, sweep = -1.6, running = false, vis = true, last = 0;
-        function size() {var r = stage.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.max(1, r.width * dpr | 0); H = cv.height = Math.max(1, r.height * dpr | 0)}
+        function size() { var r = stage.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.max(1, r.width * dpr | 0); H = cv.height = Math.max(1, r.height * dpr | 0) }
         function frame(t) {
           var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-          if (!reduce) {ang += dt * .045; sweep += dt * .55; if (sweep > 1.8) sweep = -1.8}
+          if (!reduce) { ang += dt * .045; sweep += dt * .55; if (sweep > 1.8) sweep = -1.8 }
           var ca = Math.cos(ang + tx * .35), sa = Math.sin(ang + tx * .35);
           var narrow = W < H * 1.1, sc = Math.min(W / (narrow ? 2.4 : 2.9), H / 1.5) * (narrow ? 1.5 : 1.25);
           var cx = W * (narrow ? .5 : .66), cy = H * (narrow ? .66 : .58), ps = Math.max(1.2, 1.5 * dpr);
@@ -88407,22 +88433,22 @@
           }
           if (running && !reduce) requestAnimationFrame(frame);
         }
-        function start() {if (running || reduce || !vis || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame)}
-        function stop() {running = false}
+        function start() { if (running || reduce || !vis || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame) }
+        function stop() { running = false }
         size(); frame(performance.now());
-        addEventListener('resize', function () {size(); frame(performance.now())});
-        if ('IntersectionObserver' in window) {new IntersectionObserver(function (e) {vis = e[0].isIntersecting; vis ? start() : stop()}).observe(stage)}
-        document.addEventListener('visibilitychange', function () {document.hidden ? stop() : start()});
-        stage.parentNode.addEventListener('pointermove', function (e) {var r = stage.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; if (reduce) frame(performance.now())}, {passive: true});
+        addEventListener('resize', function () { size(); frame(performance.now()) });
+        if ('IntersectionObserver' in window) { new IntersectionObserver(function (e) { vis = e[0].isIntersecting; vis ? start() : stop() }).observe(stage) }
+        document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start() });
+        stage.parentNode.addEventListener('pointermove', function (e) { var r = stage.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; if (reduce) frame(performance.now()) }, { passive: true });
         start();
       })();
 
       /* ---------- reading state ---------- */
       var KEY = 'gp-study-read', readSet = {};
-      try {readSet = JSON.parse(localStorage.getItem(KEY) || '{}') || {}} catch (e) {readSet = {}}
-      function save() {try {localStorage.setItem(KEY, JSON.stringify(readSet))} catch (e) { } }
+      try { readSet = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) { readSet = {} }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(readSet)) } catch (e) { } }
       var chapters = $$('.chapter'), links = {};
-      $$('#staff a').forEach(function (a) {links[a.dataset.ch] = a});
+      $$('#staff a').forEach(function (a) { links[a.dataset.ch] = a });
       function paintRead() {
         var n = 0;
         chapters.forEach(function (c) {
@@ -88435,7 +88461,7 @@
       }
       document.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('[data-topics]');
-        if (t) {$$('.topic', t.closest('.chapter')).forEach(function (d) {d.open = t.dataset.topics === 'open'}); return }
+        if (t) { $$('.topic', t.closest('.chapter')).forEach(function (d) { d.open = t.dataset.topics === 'open' }); return }
         var b = e.target.closest && e.target.closest('.mark-read'); if (!b) return;
         var id = b.closest('.chapter').id; readSet[id] ? delete readSet[id] : readSet[id] = 1; save(); paintRead();
       });
@@ -88453,26 +88479,26 @@
         }
       }
       /* ---------- scroll: progress, section spy, back-to-top ---------- */
-      var secs = ['learn', 'source-library', 'advanced-technical-reference'].map(function (id) {return document.getElementById(id)});
+      var secs = ['learn', 'source-library', 'advanced-technical-reference'].map(function (id) { return document.getElementById(id) });
       var tabs = $$('.subnav a'), prog = $('#progress'), back = $('#studyBackTop'), tick = false;
       function onScroll() {
         if (tick) return; tick = true; requestAnimationFrame(function () {
           tick = false;
           var y = scrollY, line = y + innerHeight * .28, active = 'learn';
-          secs.forEach(function (s) {if (s && s.getBoundingClientRect().top + y <= line) active = s.id});
-          tabs.forEach(function (a) {a.setAttribute('aria-current', a.dataset.sec === active)});
+          secs.forEach(function (s) { if (s && s.getBoundingClientRect().top + y <= line) active = s.id });
+          tabs.forEach(function (a) { a.setAttribute('aria-current', a.dataset.sec === active) });
           var l = secs[0], lb = l.getBoundingClientRect(), h = document.documentElement.scrollHeight - innerHeight;
           prog.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0).toFixed(1) + '%';
           back.classList.toggle('show', y > 700);
           var best = null;
-          for (var i = 0; i < chapters.length; i++) {var r = chapters[i].getBoundingClientRect(); if (r.top <= innerHeight * .3) best = chapters[i].id; else break}
+          for (var i = 0; i < chapters.length; i++) { var r = chapters[i].getBoundingClientRect(); if (r.top <= innerHeight * .3) best = chapters[i].id; else break }
           if (lb.top < innerHeight * .3 && lb.bottom > 0) setCur(best || chapters[0].id)
         })
       }
-      addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
-      back.addEventListener('click', function () {scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'})});
+      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+      back.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) });
       if (innerWidth <= 980) $('#rail').removeAttribute('open');
-      $$('#staff a').forEach(function (a) {a.addEventListener('click', function () {if (innerWidth <= 980) $('#rail').removeAttribute('open')})});
+      $$('#staff a').forEach(function (a) { a.addEventListener('click', function () { if (innerWidth <= 980) $('#rail').removeAttribute('open') }) });
 
       /* ---------- self-test ---------- */
       (function () {
@@ -88481,7 +88507,7 @@
           $$('button', q).forEach(function (b) {
             b.addEventListener('click', function () {
               var ok = !!b.dataset.right, fb = $('.fb', q);
-              $$('button', q).forEach(function (x) {x.classList.remove('ok', 'bad')});
+              $$('button', q).forEach(function (x) { x.classList.remove('ok', 'bad') });
               b.classList.add(ok ? 'ok' : 'bad'); fb.className = 'fb ' + (ok ? 'ok' : 'bad'); fb.textContent = ok ? q.dataset.ok : q.dataset.no;
               if (ok) done[i] = 1;
               var n = Object.keys(done).length; $('#quizScore').textContent = n ? 'Score: ' + n + ' of ' + qs.length + (n === qs.length ? '. Well done.' : '') : '';
@@ -88493,57 +88519,57 @@
       /* ---------- library ---------- */
       var books = $$('#reader>.book'), cats = $$('#catalogue .cat-item'), activeBook = null;
       var textCache = new WeakMap();
-      function pageText(p) {var t = textCache.get(p); if (t === undefined) {t = p.textContent.replace(/\s+/g, ' ').toLowerCase(); textCache.set(p, t)} return t}
+      function pageText(p) { var t = textCache.get(p); if (t === undefined) { t = p.textContent.replace(/\s+/g, ' ').toLowerCase(); textCache.set(p, t) } return t }
       function preview(book) {
         if (book.dataset.pv) return; book.dataset.pv = '1';
         $$('.source-page', book).forEach(function (p) {
           var s = $('summary', p); if (!s || $('.pv', s)) return;
           var el = $('.source-text h2,.source-text p,.source-page-body h3,.source-page-body p', p);
-          if (el) {var sp = document.createElement('span'); sp.className = 'pv'; sp.textContent = el.textContent.replace(/\s+/g, ' ').trim().slice(0, 110); s.appendChild(sp)}
+          if (el) { var sp = document.createElement('span'); sp.className = 'pv'; sp.textContent = el.textContent.replace(/\s+/g, ' ').trim().slice(0, 110); s.appendChild(sp) }
         })
       }
       function showBook(id, quiet) {
         var b = document.getElementById(id); if (!b || !b.classList.contains('book') || !b.hidden && activeBook === id) return b;
-        books.forEach(function (x) {x.hidden = x.id !== id}); activeBook = id; preview(b);
-        cats.forEach(function (c) {c.setAttribute('aria-current', c.dataset.book === id)});
-        if (!quiet) {try {history.replaceState(null, '', '#' + id)} catch (e) { } }
+        books.forEach(function (x) { x.hidden = x.id !== id }); activeBook = id; preview(b);
+        cats.forEach(function (c) { c.setAttribute('aria-current', c.dataset.book === id) });
+        if (!quiet) { try { history.replaceState(null, '', '#' + id) } catch (e) { } }
         return b;
       }
       cats.forEach(function (c) {
         c.addEventListener('click', function (e) {
           e.preventDefault(); var b = showBook(c.dataset.book);
-          if (innerWidth <= 980 && b) {b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); b.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'})}
+          if (innerWidth <= 980 && b) { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }) }
         })
       });
       showBook('source-01', true);
       function filterBook(book, q) {
         q = q.trim().toLowerCase(); var pages = $$('.source-page', book), n = 0;
-        pages.forEach(function (p) {var hit = !q || pageText(p).indexOf(q) > -1; p.hidden = !hit; if (hit) n++});
-        if (q && n <= 12) pages.forEach(function (p) {if (!p.hidden) p.open = true});
+        pages.forEach(function (p) { var hit = !q || pageText(p).indexOf(q) > -1; p.hidden = !hit; if (hit) n++ });
+        if (q && n <= 12) pages.forEach(function (p) { if (!p.hidden) p.open = true });
         var c = $('.book-count', book); if (c) c.textContent = q ? n + ' of ' + pages.length + ' pages match' : '';
       }
       document.addEventListener('input', function (e) {
         var f = e.target.closest && e.target.closest('.book-find'); if (!f) return;
-        var book = f.closest('.book'); clearTimeout(f._t); f._t = setTimeout(function () {filterBook(book, f.value)}, 160);
+        var book = f.closest('.book'); clearTimeout(f._t); f._t = setTimeout(function () { filterBook(book, f.value) }, 160);
       });
       document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('.book-tools [data-act]'); if (!b) return;
         var book = b.closest('.book'), open = b.dataset.act === 'open';
-        $$('.source-page', book).forEach(function (p) {if (!p.hidden) p.open = open});
+        $$('.source-page', book).forEach(function (p) { if (!p.hidden) p.open = open });
       });
       function openPage(bookId, pageNo) {
         var b = showBook(bookId); if (!b) return;
-        var f = $('.book-find', b); if (f && f.value) {f.value = ''; filterBook(b, '')}
+        var f = $('.book-find', b); if (f && f.value) { f.value = ''; filterBook(b, '') }
         var p = $('.source-page[data-page="' + pageNo + '"]', b); if (!p) return;
         p.open = true; p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
-        p.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+        p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
       function route() {
         var h = decodeURIComponent(location.hash.slice(1)); if (!h) return;
-        if (/^source-\d+$/.test(h)) {showBook(h, true); var el = document.getElementById(h); setTimeout(function () {el && el.scrollIntoView({block: 'start'})}, 30)}
+        if (/^source-\d+$/.test(h)) { showBook(h, true); var el = document.getElementById(h); setTimeout(function () { el && el.scrollIntoView({ block: 'start' }) }, 30) }
         else {
           var el2 = document.getElementById(h); var d = el2 && el2.closest && el2.closest('details'); if (d) d.open = true;
-          if (el2 && el2.classList.contains('book') && el2.closest('.advanced')) {el2.classList.remove('flash'); void el2.offsetWidth; el2.classList.add('flash')}
+          if (el2 && el2.classList.contains('book') && el2.closest('.advanced')) { el2.classList.remove('flash'); void el2.offsetWidth; el2.classList.add('flash') }
         }
       }
       addEventListener('hashchange', route);
@@ -88552,33 +88578,33 @@
       /* ---------- global search ---------- */
       (function () {
         var input = $('#q'), box = $('#results'), timer = null;
-        var chText = chapters.map(function (c) {return {el: c, title: c.dataset.title, text: null}});
+        var chText = chapters.map(function (c) { return { el: c, title: c.dataset.title, text: null } });
         var allPages = null;
-        function esc(s) {return s.replace(/[&<>"]/g, function (c) {return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]})}
+        function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
         function snip(txt, q, w) {
           var i = txt.toLowerCase().indexOf(q); if (i < 0) return esc(txt.slice(0, w * 2));
           var s = Math.max(0, i - w), e = Math.min(txt.length, i + q.length + w);
           return (s ? '…' : '') + esc(txt.slice(s, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length, e)) + (e < txt.length ? '…' : '')
         }
-        function close() {box.hidden = true; input.setAttribute('aria-expanded', 'false')}
+        function close() { box.hidden = true; input.setAttribute('aria-expanded', 'false') }
         function run() {
           var q = input.value.trim().toLowerCase();
-          if (q.length < 2) {close(); return }
+          if (q.length < 2) { close(); return }
           if (!allPages) allPages = $$('#reader .source-page');
           var out = '', chHits = [];
           chText.forEach(function (c) {
             if (c.text === null) c.text = c.el.textContent.replace(/\s+/g, ' ');
             var tl = c.title.toLowerCase().indexOf(q) > -1, i = c.text.toLowerCase().indexOf(q);
-            if (tl || i > -1) chHits.push({c: c, tl: tl, i: i});
+            if (tl || i > -1) chHits.push({ c: c, tl: tl, i: i });
           });
-          chHits.sort(function (a, b) {return (b.tl - a.tl)});
+          chHits.sort(function (a, b) { return (b.tl - a.tl) });
           if (chHits.length) {
             out += '<h4>Chapters</h4><ul>';
-            chHits.slice(0, 6).forEach(function (h) {out += '<li><a href="#' + h.c.el.id + '" data-close><small>Chapter ' + h.c.el.dataset.n + '</small><b>' + esc(h.c.title) + '</b>' + (h.i > -1 ? ' — ' + snip(h.c.text, q, 60) : '') + '</a></li>'});
+            chHits.slice(0, 6).forEach(function (h) { out += '<li><a href="#' + h.c.el.id + '" data-close><small>Chapter ' + h.c.el.dataset.n + '</small><b>' + esc(h.c.title) + '</b>' + (h.i > -1 ? ' — ' + snip(h.c.text, q, 60) : '') + '</a></li>' });
             out += '</ul>'
           }
           var hits = [], per = {};
-          allPages.forEach(function (p) {if (pageText(p).indexOf(q) > -1) {var b = p.closest('.book'); per[b.id] = (per[b.id] || 0) + 1; hits.push(p)} });
+          allPages.forEach(function (p) { if (pageText(p).indexOf(q) > -1) { var b = p.closest('.book'); per[b.id] = (per[b.id] || 0) + 1; hits.push(p) } });
           if (hits.length) {
             out += '<h4>Books — ' + hits.length + ' page' + (hits.length > 1 ? 's' : '') + ' in ' + Object.keys(per).length + ' book' + (Object.keys(per).length > 1 ? 's' : '') + '</h4><ul>';
             hits.slice(0, 10).forEach(function (p) {
@@ -88590,16 +88616,16 @@
           if (!out) out = '<p class="none">No chapter or book mentions “' + esc(input.value.trim()) + '”. Try a shorter word or another spelling.</p>';
           box.innerHTML = out; box.hidden = false; input.setAttribute('aria-expanded', 'true');
         }
-        input.addEventListener('input', function () {clearTimeout(timer); timer = setTimeout(run, 220)});
-        input.addEventListener('keydown', function (e) {if (e.key === 'Escape') {close(); input.blur()} });
-        input.addEventListener('focus', function () {if (input.value.trim().length > 1 && box.innerHTML) box.hidden = false});
+        input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 220) });
+        input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); input.blur() } });
+        input.addEventListener('focus', function () { if (input.value.trim().length > 1 && box.innerHTML) box.hidden = false });
         box.addEventListener('click', function (e) {
           var h = e.target.closest('button.hit');
-          if (h) {close(); openPage(h.dataset.book, h.dataset.page); return }
+          if (h) { close(); openPage(h.dataset.book, h.dataset.page); return }
           if (e.target.closest('[data-close]')) close();
         });
-        document.addEventListener('click', function (e) {if (!e.target.closest('.searchbox')) close()});
-        $$('#try button').forEach(function (b) {b.addEventListener('click', function () {input.value = b.textContent; input.focus(); run()})});
+        document.addEventListener('click', function (e) { if (!e.target.closest('.searchbox')) close() });
+        $$('#try button').forEach(function (b) { b.addEventListener('click', function () { input.value = b.textContent; input.focus(); run() }) });
       })();
     })();
   </script>
