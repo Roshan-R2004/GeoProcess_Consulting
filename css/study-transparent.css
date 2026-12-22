@@ -1,0 +1,372 @@
+/* =====================================================================
+   GeoProcess Consulting — Study Hub Live Floating LiDAR Background
+   Matches GeoProcess_Consulting-main/index.html:
+   - Real Three.js #lidar-canvas + .spatial-grid-overlay behind entire page
+   - 100% transparent body/sections so terrain shines through top to bottom
+   - Crisp single-layer floating glass cards matching the homepage
+   ===================================================================== */
+
+:root {
+  --ink: #050b12 !important;
+  --ink-2: #081522 !important;
+  --paper: transparent !important;
+  --white: transparent !important;
+  --text: #eaf3f8 !important;
+  --muted: #9bb4b4 !important;
+  --line: rgba(150, 220, 239, 0.16) !important;
+  --line-2: rgba(150, 220, 239, 0.10) !important;
+  --teal: #19b77a !important;
+  --mark: #43e49a !important;
+  --mark-d: #19b77a !important;
+  --r0: #22a9d6 !important;
+  --r1: #1f8fb0 !important;
+  --r2: #19b77a !important;
+  --r3: #43e49a !important;
+  --r4: #55d5ff !important;
+  --r5: #8de67a !important;
+}
+
+/* Dark fallback sits ONLY on <html> behind #lidar-canvas */
+html,
+html.has-floating-bg {
+  background: #050b12 !important;
+  background-color: #050b12 !important;
+  color-scheme: dark;
+}
+
+/* Body stays 100% transparent so #lidar-canvas shines right through */
+body,
+body.study,
+body.study.has-floating-bg {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #eaf3f8 !important;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Every section / band wrapper stays 100% transparent above the canvas */
+body.study .sh-hero,
+body.study .learn,
+body.study .library,
+body.study .advanced,
+body.study .cta,
+body.study main,
+body.study section,
+body.study .ch-wrap,
+body.study .ch-body,
+body.study .wrap,
+body.study .container,
+body.study .facts {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* Blend hero canvas smoothly with zero opaque slab */
+body.study .sh-stage::after {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 11, 18, 0.14) 0%,
+    rgba(5, 11, 18, 0.28) 70%,
+    transparent 100%
+  ) !important;
+}
+
+/* Frosted floating header & sticky subnav */
+body.study > header.site-nav,
+.site-nav {
+  background: rgba(4, 16, 24, 0.62) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  border-bottom: 1px solid rgba(150, 220, 239, 0.16) !important;
+  z-index: 1000 !important;
+}
+
+.site-nav .brand-mark .pulse {
+  fill: #43e49a !important;
+}
+
+.site-nav .brand-sub {
+  color: #55d5ff !important;
+}
+
+.nav-list a {
+  color: #b7cfcc !important;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: #43e49a !important;
+}
+
+body.study .subnav {
+  background: rgba(4, 16, 24, 0.52) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  border-top: 1px solid rgba(150, 220, 239, 0.14) !important;
+  border-bottom: 1px solid rgba(150, 220, 239, 0.14) !important;
+  z-index: 900 !important;
+}
+
+body.study .subnav a {
+  color: #c2dad6 !important;
+  border-radius: 10px !important;
+}
+
+body.study .subnav a:hover {
+  background: rgba(67, 228, 154, 0.12) !important;
+  color: #43e49a !important;
+}
+
+body.study .subnav a[aria-current="true"],
+.nav-cta,
+.study a.btn-main {
+  background: linear-gradient(135deg, #19b77a 0%, #22a9d6 100%) !important;
+  color: #031218 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 28px rgba(25, 183, 122, 0.24) !important;
+  font-weight: 700 !important;
+}
+
+.nav-cta:hover,
+.study a.btn-main:hover {
+  background: linear-gradient(135deg, #43e49a 0%, #55d5ff 100%) !important;
+  transform: translateY(-2px) !important;
+}
+
+body.study .progress {
+  background: linear-gradient(90deg, #19b77a, #43e49a, #55d5ff) !important;
+}
+
+/* Primary FLOATING glass cards (single crisp blur layer over live #lidar-canvas) */
+body.study .rail,
+body.study .book,
+body.study .advanced .book,
+body.study .chapter,
+body.study .quiz {
+  background: rgba(6, 19, 29, 0.34) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border: 1px solid rgba(150, 220, 239, 0.16) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28) !important;
+  color: #eaf3f8 !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease !important;
+}
+
+body.study .chapter {
+  margin-top: 22px !important;
+  margin-bottom: 22px !important;
+  padding: 28px 30px !important;
+}
+
+body.study .rail:hover,
+body.study .book:hover,
+body.study .chapter:hover,
+body.study .quiz:hover {
+  border-color: rgba(67, 228, 154, 0.36) !important;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36), 0 0 28px rgba(25, 183, 122, 0.10) !important;
+}
+
+/* Inner elements: light single-layer glass tint (no double-blur muddiness) */
+body.study .fact,
+body.study .keypoint,
+body.study .callout,
+body.study .def,
+body.study .flow span,
+body.study .topic,
+body.study .source-page,
+body.study .source-page[open],
+body.study .advanced .source-page[open] {
+  background: rgba(255, 255, 255, 0.035) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(150, 220, 239, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  color: #eaf3f8 !important;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease !important;
+}
+
+body.study .fact:hover,
+body.study .keypoint:hover,
+body.study .callout:hover,
+body.study .flow span:hover,
+body.study .topic:hover,
+body.study .source-page:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(25, 183, 122, 0.08) !important;
+  border-color: rgba(67, 228, 154, 0.36) !important;
+}
+
+body.study .facts {
+  gap: 12px !important;
+  border: none !important;
+}
+
+/* Search & dropdown */
+body.study .searchbox input,
+body.study .book-find {
+  background: rgba(4, 16, 24, 0.48) !important;
+  border: 1px solid rgba(150, 220, 239, 0.20) !important;
+  border-radius: 14px !important;
+  color: #eaf3f8 !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+body.study .results {
+  background: rgba(5, 18, 28, 0.90) !important;
+  backdrop-filter: blur(22px) !important;
+  border: 1px solid rgba(150, 220, 239, 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.study .results a:hover,
+body.study .results button.hit:hover {
+  background: rgba(25, 183, 122, 0.16) !important;
+}
+
+body.study .results mark {
+  background: rgba(67, 228, 154, 0.28) !important;
+  color: #eaf3f8 !important;
+}
+
+/* Controls, quiz options, category rail */
+body.study .topic > summary:hover,
+body.study .source-page > summary:hover,
+body.study .cat-item:hover {
+  background: rgba(67, 228, 154, 0.10) !important;
+  border-radius: 10px !important;
+}
+
+body.study a.cat-item[aria-current="true"] {
+  background: linear-gradient(135deg, rgba(25, 183, 122, 0.24), rgba(34, 169, 214, 0.20)) !important;
+  border: 1px solid rgba(67, 228, 154, 0.42) !important;
+  color: #eaf3f8 !important;
+  border-radius: 10px !important;
+}
+
+body.study .opts button {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(150, 220, 239, 0.16) !important;
+  border-radius: 12px !important;
+  color: #eaf3f8 !important;
+}
+
+body.study .opts button:hover {
+  background: rgba(25, 183, 122, 0.14) !important;
+  border-color: rgba(67, 228, 154, 0.40) !important;
+}
+
+body.study .opts button.ok {
+  background: rgba(25, 183, 122, 0.28) !important;
+  border-color: #43e49a !important;
+}
+
+body.study .opts button.bad {
+  background: rgba(235, 87, 87, 0.24) !important;
+  border-color: #ff7b7b !important;
+}
+
+body.study .mark-read,
+body.study .btn-sm {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(150, 220, 239, 0.20) !important;
+  color: #eaf3f8 !important;
+}
+
+body.study .mark-read:hover,
+body.study .btn-sm:hover,
+body.study .mark-read[aria-pressed="true"] {
+  background: linear-gradient(135deg, #19b77a 0%, #22a9d6 100%) !important;
+  color: #031218 !important;
+  border-color: transparent !important;
+}
+
+body.study .study-back-top {
+  background: rgba(6, 19, 29, 0.68) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(150, 220, 239, 0.22) !important;
+  color: #43e49a !important;
+  z-index: 100 !important;
+}
+
+/* Tables, code pills, typography & transparent footer */
+body.study .ch-body th,
+body.study .spec-table th {
+  background: rgba(25, 183, 122, 0.14) !important;
+  color: #43e49a !important;
+  border-color: rgba(150, 220, 239, 0.16) !important;
+}
+
+body.study .ch-body td,
+body.study .spec-table td {
+  border-color: rgba(150, 220, 239, 0.12) !important;
+  color: #cce1dd !important;
+}
+
+body.study .ch-body code,
+body.study .source-text code,
+body.study .book code {
+  background: rgba(25, 183, 122, 0.14) !important;
+  border: 1px solid rgba(67, 228, 154, 0.22) !important;
+  color: #55d5ff !important;
+}
+
+body.study h1,
+body.study h2,
+body.study h3,
+body.study h4,
+body.study strong,
+body.study summary {
+  color: #eaf3f8 !important;
+}
+
+body.study p,
+body.study li,
+body.study dd {
+  color: #c2dad6 !important;
+}
+
+body.study .muted,
+body.study small,
+body.study figcaption {
+  color: #9bb4b4 !important;
+}
+
+body.study a {
+  color: #55d5ff;
+}
+
+body.study a:hover {
+  color: #43e49a;
+}
+
+body.study > .site-footer,
+.site-footer {
+  background: rgba(4, 16, 24, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-top: 1px solid rgba(150, 220, 239, 0.16) !important;
+  color: #9bb4b4 !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep back-to-top button cleanly above the AI Advisor widget */
+body.study .study-back-top {
+  right: 24px !important;
+  bottom: 92px !important;
+  z-index: 950 !important;
+}
+#gp-ai-root {
+  right: 20px !important;
+  bottom: 20px !important;
+  z-index: 9999 !important;
+}

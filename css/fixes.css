@@ -1,0 +1,151 @@
+/* GeoProcess Consulting — Modern Earth-Tech Theme + Bug Fixes */
+
+:root {
+  --gp-bg: #06131b;
+  --gp-bg-deep: #041018;
+  --gp-surface: #0a1d26;
+  --gp-surface-2: #0d2630;
+  --gp-surface-3: #102f39;
+  --gp-text: #ecf8f4;
+  --gp-muted: #9bb4b4;
+  --gp-line: rgba(129, 210, 190, 0.16);
+  --gp-line-strong: rgba(129, 210, 190, 0.30);
+  --gp-blue: #22a9d6;
+  --gp-blue-bright: #55d5ff;
+  --gp-green: #19b77a;
+  --gp-green-bright: #43e49a;
+  --gp-lime: #8de67a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--gp-bg-deep);
+  color-scheme: dark;
+}
+
+body,
+html {
+  background-color: var(--gp-bg-deep);
+  color: var(--gp-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% -10%, rgba(25, 183, 122, 0.13), transparent 32%),
+    radial-gradient(circle at 85% 0%, rgba(34, 169, 214, 0.12), transparent 34%),
+    linear-gradient(180deg, #06131b 0%, #071923 48%, #041018 100%);
+}
+
+/* Fix 1: Anchor links land below the fixed navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Fix 2: Hero background video clearly visible with earth-tech gradient overlay */
+.hero-bg-video {
+  opacity: 0.62 !important;
+  object-fit: cover;
+  filter: brightness(0.95) contrast(1.06);
+}
+
+.hero-bg-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 19, 27, 0.42) 0%,
+    rgba(4, 16, 24, 0.28) 45%,
+    rgba(4, 16, 24, 0.90) 100%
+  ) !important;
+}
+
+/* Fix 3: Soften dark bottom overlays on video/image preview cards */
+.media-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(4, 16, 24, 0.50) 0%,
+    rgba(4, 16, 24, 0.08) 45%,
+    transparent 100%
+  ) !important;
+}
+
+/* Fix 4: Keep videos filling their containers smoothly */
+video {
+  object-fit: cover;
+}
+
+/* Fix 5: Guarantee elements never stay stuck invisible/dimmed */
+.fade-in-ready {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Subtle earth-tech grid */
+.space-grid-bg {
+  background-image:
+    linear-gradient(90deg, rgba(67, 228, 154, 0.045) 1px, transparent 0),
+    linear-gradient(rgba(34, 169, 214, 0.045) 1px, transparent 0);
+  background-size: 64px 64px;
+}
+
+/* Glass panels tuned to Modern Earth-Tech palette */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(13, 38, 48, 0.80), rgba(6, 19, 27, 0.90)) !important;
+  border: 1px solid var(--gp-line) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(67, 228, 154, 0.48) !important;
+  box-shadow: 0 24px 48px rgba(25, 183, 122, 0.16) !important;
+}
+
+/* Signature emerald -> sky blue text gradient */
+.text-gradient-signature {
+  background: linear-gradient(90deg, #43e49a 0%, #55d5ff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Primary emerald button glow */
+.btn-premium-glow {
+  background: linear-gradient(135deg, #19b77a 0%, #43e49a 100%) !important;
+  color: #041018 !important;
+  box-shadow: 0 0 24px rgba(25, 183, 122, 0.35) !important;
+}
+
+.btn-premium-glow:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 0 32px rgba(67, 228, 154, 0.48) !important;
+}
+
+/* Fallback for font-display utility using Space Grotesk */
+.font-\[family-name\:var\(--font-display\)\] {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Marquee seamless animation safety */
+@keyframes gpcMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.gpc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gpcMarquee 32s linear infinite;
+}
+
+.gpc-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth contact & dropdown hover states */
+#gpc-services-dropdown a:hover,
+#gpc-mobile-drawer a:hover {
+  background: rgba(25, 183, 122, 0.14) !important;
+  border-color: rgba(67, 228, 154, 0.35) !important;
+}
