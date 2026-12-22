@@ -237,14 +237,14 @@
     function buildSlotsFromApi(selectedDate, rawTimes) {
       var list = [];
       rawTimes.forEach(function (item) {
-        var tStr = typeof item === 'string' ? item : item && (item.time || item.slot || item.label);
+        var tStr = typeof item === 'string' ? item : item && (item.start || item.time || item.slot || item.label);
         if (!tStr) return;
         var dt = parseIstSlotToDate(selectedDate, tStr);
         var istLabel = dt ? formatTimeForTz(dt, BUSINESS_TZ) : tStr;
         var localLabel = dt ? formatTimeForTz(dt, userTz) : tStr;
         list.push({
           date: selectedDate,
-          time: typeof item === 'string' ? item : item.time || tStr,
+          time: typeof item === 'string' ? item : (item.start || item.time || tStr),
           istLabel: istLabel,
           localLabel: localLabel,
         });
@@ -281,11 +281,14 @@
           var data = res.value;
           var times =
             data.availableSlots || data.slots || data.times || (Array.isArray(data) ? data : []);
-          if (!Array.isArray(times)) return;
+          if (data.success === false || !Array.isArray(times)) return;
           anyLive = true;
 
           times.forEach(function (item) {
-            var tStr = typeof item === 'string' ? item : item && (item.time || item.slot);
+            if (item && typeof item === 'object' && typeof item.available === 'boolean' && item.available !== true) {
+              return;
+            }
+            var tStr = typeof item === 'string' ? item : item && (item.start || item.time || item.slot);
             if (!tStr) return;
             var dt = parseIstSlotToDate(key, tStr);
             if (!dt) return;
@@ -305,12 +308,19 @@
             if (localKey !== selectedDate) return;
             if (dt.getTime() < Date.now() + 10 * 60000) return;
 
+            var endStr = item && typeof item === 'object' ? item.end : null;
+            var endDt = endStr ? parseIstSlotToDate(key, endStr) : null;
+            if (endDt && endDt.getTime() < dt.getTime()) endDt = new Date(endDt.getTime() + 86400000);
             combined.push({
               date: key,
               time: tStr,
               ts: dt.getTime(),
-              localLabel: formatTimeForTz(dt, userTz),
-              istLabel: formatTimeForTz(dt, BUSINESS_TZ),
+              localLabel: endDt
+                ? formatTimeForTz(dt, userTz) + ' – ' + formatTimeForTz(endDt, userTz)
+                : formatTimeForTz(dt, userTz),
+              istLabel: endDt
+                ? formatTimeForTz(dt, BUSINESS_TZ) + ' – ' + formatTimeForTz(endDt, BUSINESS_TZ)
+                : formatTimeForTz(dt, BUSINESS_TZ),
             });
           });
         });

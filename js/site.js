@@ -509,20 +509,31 @@
     // 10. Forms (Home RFQ, Contact, Booking)
     var pathLower = window.location.pathname.toLowerCase();
     document.querySelectorAll('main form').forEach(function (form) {
+      if (form.id === 'booking-form') return; // Handled by js/booking-widget.js
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+
+        // Populate unique request_id if the form has one
+        var reqInput = form.querySelector('input[name="request_id"]');
+        if (reqInput && !reqInput.value) {
+          reqInput.value = 'GPC-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+        }
+
         var fd = new FormData(form);
         var payload = {};
+        var params = new URLSearchParams();
         fd.forEach(function (val, key) {
           payload[key] = val;
+          params.append(key, String(val));
         });
 
         var endpoint =
-          pathLower.indexOf('booking') !== -1
+          form.getAttribute('action') ||
+          (pathLower.indexOf('booking') !== -1
             ? BOOKING_URL
             : pathLower.indexOf('contact') !== -1
             ? CONTACT_URL
-            : null;
+            : null);
 
         if (!endpoint) {
           var subject = encodeURIComponent('Project Enquiry — GeoProcess Consulting');
@@ -531,20 +542,41 @@
           return;
         }
 
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var origBtnText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+
+        // Send as application/x-www-form-urlencoded so Apps Script receives all fields in e.parameter
         fetch(endpoint, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: params,
         })
           .then(function () {
-            alert('Thank you! Your request has been submitted.');
+            var box = form.querySelector('.gp-form-status');
+            if (!box) {
+              box = document.createElement('div');
+              box.className = 'gp-form-status';
+              box.style.cssText = 'margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;background:rgba(25,183,122,0.16);border:1px solid rgba(67,228,154,0.45);color:#d6fff0;';
+              form.appendChild(box);
+            }
+            box.textContent = 'Thank you! Your project enquiry has been sent. We will reply shortly.';
             form.reset();
+            if (reqInput) reqInput.value = '';
           })
           .catch(function () {
             var subject = encodeURIComponent('Enquiry — GeoProcess Consulting');
             var body = encodeURIComponent(JSON.stringify(payload, null, 2));
             window.location.href = 'mailto:' + SITE_EMAIL + '?subject=' + subject + '&body=' + body;
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = origBtnText;
+            }
           });
       });
     });
