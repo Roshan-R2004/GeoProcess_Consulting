@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="has-floating-bg">
 
 <head>
   <meta charset="utf-8">
@@ -11,7 +11,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="GeoProcess Consulting">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#06111d">
+  <meta name="theme-color" content="#041018">
   <link rel="canonical" href="https://geoprocessconsulting.in/study">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GeoProcess Consulting">
@@ -41,7 +41,7 @@
   <!-- Shared site chrome only (header + footer). Everything on this page is styled below. -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/service-dropdown.css">
-  <link rel="stylesheet" href="css/ai-assistant.css">
+  <!-- <link rel="stylesheet" href="css/ai-assistant.css"> -->
   <style>
     /* site chrome sizing (shared header/footer) */
     .site-nav,
@@ -1464,17 +1464,21 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./css/pages/floating-background.css">
+  <link rel="stylesheet" href="./css/study-transparent.css">
 </head>
 
-<body class="study">
+<body class="study has-floating-bg">
+  <canvas id="lidar-canvas" aria-hidden="true"></canvas>
+  <div class="spatial-grid-overlay" aria-hidden="true"></div>
   <a class="skip-link" href="#learn">Skip to content</a>
   <header class="site-nav">
     <div class="container nav-inner">
-      <a class="brand" href="/" aria-label="GeoProcess Consulting home">
+      <a class="brand" href="./index.html" aria-label="GeoProcess Consulting home">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" />
           <circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" />
-          <circle class="pulse" cx="32" cy="32" r="5" fill="#ff6a2b" />
+          <circle class="pulse" cx="32" cy="32" r="5" fill="#43e49a" />
         </svg>
         <span class="brand-copy"><span class="brand-name">GeoProcess Consulting</span><span class="brand-sub">Spatial
             Data · Processed With Precision</span></span>
@@ -1483,29 +1487,29 @@
         <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
         <nav aria-label="Primary navigation">
           <ul class="nav-list">
-            <li><a href="/">Home</a></li>
-            <li><a href="about">About</a></li>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About</a></li>
             <li class="nav-service-menu">
-              <div class="nav-service-row"><a href="services">Services</a><button class="nav-service-toggle"
+              <div class="nav-service-row"><a href="./services.html">Services</a><button class="nav-service-toggle"
                   type="button" aria-label="Show individual service pages" aria-expanded="false"
                   aria-controls="nav-service-submenu">▾</button></div>
               <ul class="nav-service-submenu" id="nav-service-submenu">
-                <li><a href="lidar">LiDAR Processing</a></li>
-                <li><a href="photogrammetry">Photogrammetry</a></li>
-                <li><a href="gis">GIS Mapping</a></li>
-                <li><a href="webgis">WebGIS</a></li>
-                <li><a href="cad">CAD Conversion</a></li>
-                <li><a href="bim">BIM / Scan-to-BIM</a></li>
-                <li><a href="mobile-mapping">Mobile Mapping</a></li>
-                <li><a href="3d-mapping">3D Mapping</a></li>
+                <li><a href="./lidar.html">LiDAR Processing</a></li>
+                <li><a href="./photogrammetry.html">Photogrammetry</a></li>
+                <li><a href="./gis.html">GIS Mapping</a></li>
+                <li><a href="./webgis.html">WebGIS</a></li>
+                <li><a href="./cad.html">CAD Conversion</a></li>
+                <li><a href="./bim.html">BIM / Scan-to-BIM</a></li>
+                <li><a href="./mobile-mapping.html">Mobile Mapping</a></li>
+                <li><a href="./3d-mapping.html">3D Mapping</a></li>
               </ul>
             </li>
-            <li><a href="projects">Projects</a></li>
-            <li><a href="videos">Videos</a></li>
-            <li><a class="active" href="study">Study</a></li>
-            <li><a href="index#faqs">FAQs</a></li>
+            <li><a href="./projects.html">Projects</a></li>
+            <li><a href="./videos.html">Videos</a></li>
+            <li><a class="active" href="/study.html">Study</a></li>
+            <li><a href="/#faqs">FAQs</a></li>
             <li><a href="contact#project-enquiry">Contact</a></li>
-            <li><a class="nav-cta" href="booking">Book Consultation <span aria-hidden="true">↗</span></a></li>
+            <li><a class="nav-cta" href="./booking.html">Book Consultation <span aria-hidden="true">↗</span></a></li>
           </ul>
         </nav>
       </div>
@@ -88291,7 +88295,7 @@
         <div>
           <h2 id="cta-title">Have data that needs this done?</h2>
           <p>GeoProcess Consulting does this work every day. Tell us what you have and what you need from it.</p>
-          <a class="btn-main" href="booking">Book a consultation</a>
+          <a class="btn-main" href="booking.html">Book a consultation</a>
         </div>
         <ul>
           <li>LiDAR data processing and classification</li>
@@ -88314,7 +88318,7 @@
             focusable="false">
             <circle cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" />
             <circle cx="32" cy="32" r="17" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" />
-            <circle class="pulse" cx="32" cy="32" r="5" fill="#ff6a2b" />
+            <circle class="pulse" cx="32" cy="32" r="5" fill="#43e49a" />
           </svg>
           <div>
             <div class="footer-title">GeoProcess Consulting</div>
@@ -88328,12 +88332,12 @@
       <div>
         <div class="footer-title">Explore</div>
         <ul class="footer-list">
-          <li><a href="/">Home</a></li>
-          <li><a href="services">Services</a></li>
-          <li><a href="projects">Projects</a></li>
-          <li><a href="videos">Videos</a></li>
-          <li><a href="study">Study Hub</a></li>
-          <li><a href="index#faqs">FAQs</a></li>
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./services.html">Services</a></li>
+          <li><a href="./projects.html">Projects</a></li>
+          <li><a href="./videos.html">Videos</a></li>
+          <li><a href="/study.html">Study Hub</a></li>
+          <li><a href="/#faqs">FAQs</a></li>
         </ul>
       </div>
       <div>
@@ -88345,7 +88349,7 @@
           <li><a href="https://www.linkedin.com/company/geoprocess-consulting" target="_blank"
               rel="noopener noreferrer">LinkedIn ·
               GeoProcess Consulting</a></li>
-          <li><a href="booking">Schedule a consultation ↗</a></li>
+          <li><a href="./booking.html">Schedule a consultation ↗</a></li>
         </ul>
       </div>
     </div>
@@ -88601,9 +88605,12 @@
   </script>
   <script src="js/main.js" defer></script>
   <script src="js/ai-config.js" defer></script>
-  <script src="js/ai-assistant.js" defer></script>
+  <!-- <script src="js/ai-assistant.js" defer></script> -->
   <script src="js/service-navigation.js" defer></script>
   <script src="js/email-client-picker.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./js/floating-background.js"></script>
+  <script src="./js/glass-3d.js"></script>
 </body>
 
 </html>
