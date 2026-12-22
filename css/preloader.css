@@ -1,0 +1,268 @@
+/* Optical LiDAR Glass Preloader (plays once per browser session) */
+html.gp-preloader-seen .page-transition-curtain {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.page-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  overflow: hidden;
+  color: #ecf8f4;
+  background: rgba(4, 16, 24, 0.28);
+  pointer-events: all;
+}
+
+.page-transition-curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 90%);
+}
+
+.glass-shutter-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.glass-shutter-pane {
+  height: 100%;
+  background: linear-gradient(165deg, rgba(6, 19, 27, 0.88), rgba(10, 29, 38, 0.74) 50%, rgba(4, 16, 24, 0.92));
+  backdrop-filter: blur(36px) saturate(200%) contrast(112%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%) contrast(112%);
+  border-right: 1px solid rgba(85, 213, 255, 0.16);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 40px rgba(67, 228, 154, 0.04);
+  position: relative;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.glass-shutter-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 25%, transparent 80%, rgba(85, 213, 255, 0.08));
+  pointer-events: none;
+}
+
+.glass-horizon-laser {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #55d5ff, #ffffff, #43e49a, transparent);
+  box-shadow: 0 0 30px #55d5ff, 0 0 60px rgba(67, 228, 154, 0.55);
+  transform: translateY(-50%) scaleX(0);
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease-out, height 0.45s ease-out, filter 0.45s ease-out;
+}
+
+.glass-loader-core {
+  position: relative;
+  z-index: 3;
+  padding: 2.6rem 3.1rem;
+  border-radius: 26px;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), rgba(10, 29, 38, 0.78) 55%, rgba(4, 16, 24, 0.88));
+  backdrop-filter: blur(40px) saturate(210%);
+  -webkit-backdrop-filter: blur(40px) saturate(210%);
+  border: 1px solid rgba(150, 220, 239, 0.24);
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.78), inset 0 1px 2px rgba(255, 255, 255, 0.28), inset 0 -1px 2px rgba(67, 228, 154, 0.22), 0 0 60px rgba(85, 213, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  width: min(420px, calc(100vw - 32px));
+  will-change: transform, opacity, filter;
+  transition: transform 0.5s ease-in, opacity 0.5s ease-in, filter 0.5s ease-in;
+}
+
+.glass-optical-ring {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  top: 50%;
+  left: 50%;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  border: 1px dashed rgba(85, 213, 255, 0.24);
+  pointer-events: none;
+  animation: gpSpinOpticalRing 14s linear infinite;
+}
+
+.glass-optical-ring::after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(67, 228, 154, 0.18);
+  border-top-color: #55d5ff;
+}
+
+@keyframes gpSpinOpticalRing {
+  to { transform: rotate(360deg); }
+}
+
+.glass-loader-core::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -70%;
+  width: 50%;
+  height: 220%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(85, 213, 255, 0.18), transparent);
+  transform: rotate(25deg);
+  animation: gpGlassSpecularSweep 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes gpGlassSpecularSweep {
+  0% { left: -80%; }
+  100% { left: 150%; }
+}
+
+.glass-core-badge {
+  position: relative;
+  z-index: 1;
+  font: 700 0.62rem/1.45 "Space Grotesk", Inter, sans-serif;
+  letter-spacing: 0.18em;
+  color: #43e49a;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(67, 228, 154, 0.1);
+  border: 1px solid rgba(67, 228, 154, 0.32);
+}
+
+.loader-brand-logo {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 60px;
+  object-fit: contain;
+  margin: 0.25rem 0 0.3rem;
+}
+
+.loader-percent-giant {
+  position: relative;
+  z-index: 1;
+  font: 800 2.6rem/1 "Space Grotesk", Inter, sans-serif;
+  letter-spacing: -0.03em;
+  margin-top: 0.35rem;
+  color: #ecf8f4;
+  text-shadow: 0 0 24px rgba(85, 213, 255, 0.42);
+}
+
+.loader-telemetry {
+  position: relative;
+  z-index: 1;
+  font: 700 0.64rem/1.5 "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  color: #55d5ff;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.loader-bar-track {
+  position: relative;
+  z-index: 1;
+  width: 260px;
+  max-width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-top: 0.9rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #55d5ff, #ffffff, #43e49a);
+  box-shadow: 0 0 14px #55d5ff;
+}
+
+/* Opening sequence (works offline without external GSAP CDN) */
+.page-transition-curtain.is-opening .glass-horizon-laser {
+  transform: translateY(-50%) scaleX(1);
+}
+
+.page-transition-curtain.is-parting .glass-horizon-laser {
+  opacity: 0;
+  height: 140px;
+  filter: blur(30px);
+}
+
+.page-transition-curtain.is-parting .glass-loader-core {
+  transform: scale(1.18);
+  opacity: 0;
+  filter: blur(24px);
+}
+
+.page-transition-curtain.is-parting .glass-shutter-pane {
+  animation: gpShutterPartOdd 0.85s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+}
+
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(even) {
+  animation-name: gpShutterPartEven;
+}
+
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(4) { animation-delay: 0s; }
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(3),
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(5) { animation-delay: 0.06s; }
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(2),
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(6) { animation-delay: 0.12s; }
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(1),
+.page-transition-curtain.is-parting .glass-shutter-pane:nth-child(7) { animation-delay: 0.18s; }
+
+@keyframes gpShutterPartOdd {
+  to {
+    transform: rotateY(78deg) scaleX(0) translateY(-18%);
+    opacity: 0;
+  }
+}
+
+@keyframes gpShutterPartEven {
+  to {
+    transform: rotateY(78deg) scaleX(0) translateY(18%);
+    opacity: 0;
+  }
+}
+
+.page-transition-curtain.is-fading {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+@media (max-width: 600px) {
+  .glass-loader-core { padding: 2.15rem 1.3rem; border-radius: 20px; }
+  .glass-optical-ring { width: 290px; height: 290px; margin: -145px 0 0 -145px; }
+  .glass-core-badge { font-size: 0.55rem; letter-spacing: 0.12em; }
+  .loader-percent-giant { font-size: 2.2rem; }
+  .loader-telemetry { font-size: 0.55rem; letter-spacing: 0.08em; }
+}

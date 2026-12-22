@@ -149,3 +149,31 @@ video {
   background: rgba(25, 183, 122, 0.14) !important;
   border-color: rgba(67, 228, 154, 0.35) !important;
 }
+
+/* Pulsing radar-dot brand logo animation */
+@keyframes gpLogoPulse {
+  0%, 100% {
+    opacity: 0.50;
+    transform: scale(0.90);
+    filter: drop-shadow(0 0 0px rgba(67, 228, 154, 0));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 7px rgba(67, 228, 154, 0.95));
+  }
+}
+
+.gp-logo-pulse,
+.brand-mark .pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gpLogoPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-logo-pulse,
+  .brand-mark .pulse {
+    animation: none;
+  }
+}
