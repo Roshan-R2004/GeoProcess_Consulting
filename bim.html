@@ -31,9 +31,11 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="./css/theme.css" />
   <link rel="stylesheet" href="./css/fixes.css" />
-  <link rel="stylesheet" href="./css/ai-assistant.css" />
   <link rel="stylesheet" href="./css/preloader.css" />
   <script>try {if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen");} catch (e) { }</script>
+  <link rel="stylesheet" href="./css/parallax.css" />
+  <link rel="stylesheet" href="./css/scroll-reveal.css" />
+  <link rel="stylesheet" href="./css/ai-assistant.css" />
 </head>
 
 <body class="min-h-screen bg-[#041018] text-[#ecf8f4] antialiased selection:bg-[#19b77a] selection:text-white">
@@ -162,6 +164,11 @@
   <div class="relative z-10">
     <main>
       <section class="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-[#06131b] overflow-hidden border-b border-white/10">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover hero-bg-video scale-[1.02]">
+          <source src="./assets/videos/BIM.mp4" type="video/mp4" />
+        </video>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-bg-overlay"></div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 space-grid-bg opacity-55"></div>
         <div aria-hidden="true"
           class="pointer-events-none absolute -top-20 right-1/4 w-[460px] h-[460px] rounded-full bg-[#19b77a]/18 blur-[140px]">
@@ -172,7 +179,8 @@
               class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#19b77a]/40 bg-[#19b77a]/10">
               <span class="w-2 h-2 rounded-full bg-[#43e49a]"></span><span
                 class="text-[11px] font-mono uppercase tracking-widest text-[#43e49a]">POINT CLOUD TO MODEL · AS-BUILT ·
-                BIM DATA</span></div>
+                BIM DATA</span>
+            </div>
             <h1
               class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-5xl leading-[1.08] tracking-tight text-white">
               Turn scan data into structured BIM information.</h1>
@@ -231,195 +239,211 @@
           </div>
         </div>
       </section>
-      <section class="py-20 bg-[#041018]">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[OUR
-              APPROACH]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">A structured
-              workflow from source data to usable deliverables.</h2>
-            <p class="text-base text-white/65 leading-relaxed">Scan-to-BIM deliverables require a clear specification
-              for coordinate systems, registration quality, modeling rules, tolerances and information requirements.
-              Defining these at the start reduces ambiguity during production and review.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
-              <div class="text-xs font-mono text-[#43e49a]">01 · DEFINE</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">LOD, use and tolerances
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">Agree target use, LOD/LOI, required disciplines, modeling
-                tolerances, naming, coordinate system and exchange formats.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
-              <div class="text-xs font-mono text-[#43e49a]">02 · MODEL</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Point-cloud-driven
-                geometry</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Develop the agreed building or asset elements from the
-                supplied scan data, using the selected BIM workflow and model standards.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
-              <div class="text-xs font-mono text-[#43e49a]">03 · VERIFY</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">As-built review and
-                handover</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Review fit to the available reference data, element
-                completeness, information fields and model organization before delivery.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span
-              class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[SCAN-TO-BIM DELIVERY]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-gradient-signature">
-              Build the model around its intended use.</h2>
-            <p class="text-base text-white/65 leading-relaxed">Scan-to-BIM transforms client-provided point clouds,
-              scans and references into structured building information models. The right model scope depends on the
-              purpose, required categories, level of development and tolerance agreed with the client.</p>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <article class="glass-panel rounded-2xl p-6 space-y-4">
-              <div class="text-xs font-mono text-[#55d5ff]">01 / DEFINE</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">LOD, scope and tolerances
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">Agree the elements to model, required parameters,
-                coordinate setup, exclusions, modelling tolerance and use case before production.</p>
-            </article>
-            <article class="glass-panel rounded-2xl p-6 space-y-4">
-              <div class="text-xs font-mono text-[#55d5ff]">02 / MODEL</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Architecture, structure
-                and MEP</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Build the required Revit/BIM elements from the available
-                scan evidence. Complex geometry, occluded areas and incomplete scan coverage may need assumptions or
-                client decisions.</p>
-            </article>
-            <article class="glass-panel rounded-2xl p-6 space-y-4">
-              <div class="text-xs font-mono text-[#55d5ff]">03 / QA</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Alignment and model review
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">Check model-to-point-cloud fit, levels, coordinates,
-                categories, family behavior, naming and model usability for the agreed downstream workflow.</p>
-            </article>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
-            <div class="space-y-2">
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#43e49a]">Important:</h3>
-              <p class="text-sm text-white/70 leading-relaxed max-w-4xl">LOD is not a universal accuracy promise. The
-                level of detail, information content and geometric tolerance should be documented separately for each
-                project.</p>
+      <div class="gp-body-parallax" style="--gp-parallax-img: url('../assets/images/Rabit.jpg');">
+        <section class="py-20 bg-[#041018]">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[OUR
+                APPROACH]</span>
+              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">A structured
+                workflow from source data to usable deliverables.</h2>
+              <p class="text-base text-white/65 leading-relaxed">Scan-to-BIM deliverables require a clear specification
+                for coordinate systems, registration quality, modeling rules, tolerances and information requirements.
+                Defining these at the start reduces ambiguity during production and review.</p>
             </div>
-            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2"><span
-                class="text-xs font-mono uppercase text-white/45 mr-2">Related workflows:</span><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./cad">CAD Conversion</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./lidar">LiDAR Processing</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./3d-mapping">3D Mapping</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./services">All Services</a></div>
-          </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-16">
-          <div class="space-y-8">
-            <div class="max-w-2xl space-y-2"><span
-                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[VISUAL WORKFLOW / EXAMPLE
-                OUTPUTS]</span>
-              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl text-white">See the data take shape.
-              </h2>
-              <p class="text-sm text-white/65">Illustrative outputs from related geospatial workflows. Final
-                deliverables are agreed to the project specification.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <figure class="glass-panel rounded-2xl p-4 space-y-3">
-                <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
-                    src="./assets/brand/LOD-in-BIM.webp" alt="Level-of-detail BIM model" loading="lazy"
-                    class="w-full h-full object-cover" /></div>
-                <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
-                    class="font-mono text-[#43e49a]">LOD-BASED MODELING</span><span
-                    class="text-white/70">Level-of-detail BIM model</span></figcaption>
-              </figure>
-              <figure class="glass-panel rounded-2xl p-4 space-y-3">
-                <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
-                    src="./assets/images/3d-cad-bim-modeling.jpg" alt="CAD and BIM engineering model" loading="lazy"
-                    class="w-full h-full object-cover" /></div>
-                <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
-                    class="font-mono text-[#43e49a]">CAD / BIM COORDINATION</span><span class="text-white/70">CAD and
-                    BIM engineering model</span></figcaption>
-              </figure>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
+                <div class="text-xs font-mono text-[#43e49a]">01 · DEFINE</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">LOD, use and tolerances
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Agree target use, LOD/LOI, required disciplines,
+                  modeling
+                  tolerances, naming, coordinate system and exchange formats.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
+                <div class="text-xs font-mono text-[#43e49a]">02 · MODEL</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Point-cloud-driven
+                  geometry</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Develop the agreed building or asset elements from the
+                  supplied scan data, using the selected BIM workflow and model standards.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
+                <div class="text-xs font-mono text-[#43e49a]">03 · VERIFY</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">As-built review and
+                  handover</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Review fit to the available reference data, element
+                  completeness, information fields and model organization before delivery.</p>
+              </article>
             </div>
           </div>
-          <div class="glass-panel rounded-3xl p-7 sm:p-10 space-y-6">
-            <div class="space-y-2"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[TYPICAL
-                DELIVERABLES]</span>
-              <h2 class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-3xl text-white">Outputs
-                aligned to the project specification.</h2>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[SCAN-TO-BIM DELIVERY]</span>
+              <h2
+                class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-gradient-signature">
+                Build the model around its intended use.</h2>
+              <p class="text-base text-white/65 leading-relaxed">Scan-to-BIM transforms client-provided point clouds,
+                scans and references into structured building information models. The right model scope depends on the
+                purpose, required categories, level of development and tolerance agreed with the client.</p>
             </div>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Revit/BIM model files in agreed formats</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>As-built geometry and asset elements</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>LOD / modeling-scope clarification</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Coordinate and reference setup</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Model QA and exception notes</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Structured handover files</span></li>
-            </ul>
-            <p class="text-xs text-white/55 leading-relaxed">Model accuracy depends on source scan quality,
-              registration, visibility and the agreed tolerance. The target LOD and model uses should be defined before
-              production.</p>
-            <div class="flex flex-wrap gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
-                href="./booking"><span>Book a consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
-                  height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm"
-                href="./contact#project-enquiry"><span>Contact GeoProcess Consulting</span></a></div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <article class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-mono text-[#55d5ff]">01 / DEFINE</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">LOD, scope and
+                  tolerances
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Agree the elements to model, required parameters,
+                  coordinate setup, exclusions, modelling tolerance and use case before production.</p>
+              </article>
+              <article class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-mono text-[#55d5ff]">02 / MODEL</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Architecture, structure
+                  and MEP</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Build the required Revit/BIM elements from the
+                  available
+                  scan evidence. Complex geometry, occluded areas and incomplete scan coverage may need assumptions or
+                  client decisions.</p>
+              </article>
+              <article class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-mono text-[#55d5ff]">03 / QA</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Alignment and model
+                  review
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Check model-to-point-cloud fit, levels, coordinates,
+                  categories, family behavior, naming and model usability for the agreed downstream workflow.</p>
+              </article>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="space-y-2">
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#43e49a]">Important:</h3>
+                <p class="text-sm text-white/70 leading-relaxed max-w-4xl">LOD is not a universal accuracy promise. The
+                  level of detail, information content and geometric tolerance should be documented separately for each
+                  project.</p>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2"><span
+                  class="text-xs font-mono uppercase text-white/45 mr-2">Related workflows:</span><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./cad">CAD Conversion</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./lidar">LiDAR Processing</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./3d-mapping">3D Mapping</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./services">All Services</a></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-16">
+            <div class="space-y-8">
+              <div class="max-w-2xl space-y-2"><span
+                  class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[VISUAL WORKFLOW / EXAMPLE
+                  OUTPUTS]</span>
+                <h2 class="font-[family-name:var(--font-display)] font-black text-3xl text-white">See the data take
+                  shape.
+                </h2>
+                <p class="text-sm text-white/65">Illustrative outputs from related geospatial workflows. Final
+                  deliverables are agreed to the project specification.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <figure class="glass-panel rounded-2xl p-4 space-y-3">
+                  <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
+                      src="./assets/brand/LOD-in-BIM.webp" alt="Level-of-detail BIM model" loading="lazy"
+                      class="w-full h-full object-cover" /></div>
+                  <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
+                      class="font-mono text-[#43e49a]">LOD-BASED MODELING</span><span
+                      class="text-white/70">Level-of-detail BIM model</span></figcaption>
+                </figure>
+                <figure class="glass-panel rounded-2xl p-4 space-y-3">
+                  <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
+                      src="./assets/images/BIM.jpg" alt="CAD and BIM engineering model" loading="lazy"
+                      class="w-full h-full object-cover" /></div>
+                  <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
+                      class="font-mono text-[#43e49a]">CAD / BIM COORDINATION</span><span class="text-white/70">CAD and
+                      BIM engineering model</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="glass-panel rounded-3xl p-7 sm:p-10 space-y-6">
+              <div class="space-y-2"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[TYPICAL
+                  DELIVERABLES]</span>
+                <h2 class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-3xl text-white">Outputs
+                  aligned to the project specification.</h2>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Revit/BIM model files in agreed formats</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>As-built geometry and asset elements</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>LOD / modeling-scope clarification</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Coordinate and reference setup</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Model QA and exception notes</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Structured handover files</span>
+                </li>
+              </ul>
+              <p class="text-xs text-white/55 leading-relaxed">Model accuracy depends on source scan quality,
+                registration, visibility and the agreed tolerance. The target LOD and model uses should be defined
+                before
+                production.</p>
+              <div class="flex flex-wrap gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
+                  href="./booking"><span>Book a consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm"
+                  href="./contact#project-enquiry"><span>Contact GeoProcess Consulting</span></a></div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
   <footer class="relative z-20 border-t border-white/10 bg-[#041018] overflow-hidden">
@@ -456,7 +480,8 @@
               <circle cx="12" cy="12" r="2"></circle>
               <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
               <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
-            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span></div>
+            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span>
+          </div>
         </div>
         <div class="lg:col-span-3">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Services</h3>
@@ -542,6 +567,7 @@
     </div>
   </footer>
   <script src="./js/site.js"></script>
+  <script src="./js/scroll-reveal.js" defer></script>
   <script src="./js/ai-config.js" defer></script>
   <script src="./js/ai-assistant.js" defer></script>
 </body>

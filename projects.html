@@ -31,9 +31,11 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="./css/theme.css" />
   <link rel="stylesheet" href="./css/fixes.css" />
-  <link rel="stylesheet" href="./css/ai-assistant.css" />
   <link rel="stylesheet" href="./css/preloader.css" />
   <script>try {if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen");} catch (e) { }</script>
+  <link rel="stylesheet" href="./css/parallax.css" />
+  <link rel="stylesheet" href="./css/scroll-reveal.css" />
+  <link rel="stylesheet" href="./css/ai-assistant.css" />
 </head>
 
 <body class="min-h-screen bg-[#041018] text-[#ecf8f4] antialiased selection:bg-[#19b77a] selection:text-white">
@@ -161,6 +163,11 @@
   <div class="relative z-10">
     <main>
       <section class="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-[#06131b] overflow-hidden border-b border-white/10">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover hero-bg-video scale-[1.02]">
+          <source src="./assets/videos/Home_Page.mp4" type="video/mp4" />
+        </video>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-bg-overlay"></div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 space-grid-bg opacity-55"></div>
         <div aria-hidden="true"
           class="pointer-events-none absolute -top-20 right-1/4 w-[460px] h-[460px] rounded-full bg-[#19b77a]/18 blur-[140px]">
@@ -170,7 +177,8 @@
             <div
               class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#19b77a]/40 bg-[#19b77a]/10">
               <span class="w-2 h-2 rounded-full bg-[#43e49a]"></span><span
-                class="text-[11px] font-mono uppercase tracking-widest text-[#43e49a]">GEOPROCESS PORTFOLIO</span></div>
+                class="text-[11px] font-mono uppercase tracking-widest text-[#43e49a]">GEOPROCESS PORTFOLIO</span>
+            </div>
             <h1
               class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-5xl leading-[1.08] tracking-tight text-white">
               Where spatial data becomes project intelligence.</h1>
@@ -228,278 +236,286 @@
           </div>
         </div>
       </section>
-      <section class="py-20 bg-[#041018]">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="gp-body-parallax" style="--gp-parallax-img: url('../assets/images/powerline-new.png');">
+        <section class="py-20 bg-[#041018]">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div class="max-w-2xl space-y-3"><span
+                  class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[SELECTED WORK]</span>
+                <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">Different
+                  datasets. One standard of precision.</h2>
+                <p class="text-sm sm:text-base text-white/65">These examples show the kinds of geospatial outputs that
+                  can
+                  be built from processed survey, LiDAR, imagery and spatial information. The emphasis is on structure,
+                  clarity and downstream usability.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2"><button type="button"
+                class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-[#19b77a] text-white shadow-[0_0_20px_rgba(25,183,122,0.35)]">All
+                Projects</button><button type="button"
+                class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">LiDAR</button><button
+                type="button"
+                class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">GIS</button><button
+                type="button"
+                class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">3D
+                / BIM</button><button type="button"
+                class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">Terrain</button><button
+                type="button"
+                class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">Utilities</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/pwline-new.jpg"
+                    alt="Powerline corridor LiDAR analysis" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    01 · Utility Intelligence</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Powerline Corridor
+                      Analysis</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">3D corridor intelligence for structures,
+                      conductors,
+                      terrain and surrounding vegetation.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">LiDAR</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Powerline</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Risk</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/2-new.jpeg"
+                    alt="Utility and substation spatial modeling" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    02 · Infrastructure</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Utility &amp;
+                      Substation Modeling</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Spatial visualization of lines, structures, terrain
+                      and site context.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">3D</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">GIS</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img
+                    src="./assets/images/advanced-classification.jpg" alt="Advanced LiDAR point cloud classification"
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    03 · Classification</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Advanced Point-Cloud
+                      Classification</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Dense scenes separated into usable ground,
+                      vegetation, building and infrastructure classes.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Point
+                      Cloud</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">QA</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img
+                    src="./assets/images/enterprise-gis-web-mapping.jpg" alt="Enterprise GIS web mapping" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    04 · Spatial Intelligence</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Enterprise GIS &amp;
+                      Web Mapping</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Map-based spatial information organized for
+                      visualization, management and analysis.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">GIS</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Web
+                      Map</span></div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/dsm-new.jpg"
+                    alt="Digital surface model" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    05 · Surface Modeling</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Digital Surface
+                      Modeling</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Surface representation for terrain, landscape and
+                      spatial analysis.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">DSM</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Terrain</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/dtm-new.jpg"
+                    alt="Digital terrain model" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    06 · Bare Earth</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Digital Terrain
+                      Modeling</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Bare-earth terrain representation prepared for
+                      mapping and engineering analysis.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">DTM</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">DEM</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/gis-service-new.jpg"
+                    alt="GIS danger zone mapping" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    07 · Analytics</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Danger-Zone Mapping
+                    </h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Measured corridor segments and vegetation-risk
+                      outputs translated into GIS.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">GIS</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Vegetation</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/BIM.jpg"
+                    alt="3D CAD BIM modeling" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    08 · Engineering</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">3D CAD / BIM
+                      Modeling
+                    </h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Structured building geometry prepared for
+                      engineering
+                      and modeling workflows.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">CAD</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">BIM</span>
+                  </div>
+                </div>
+              </article>
+              <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
+                <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img
+                    src="./assets/images/orthophoto-uav-mapping.png" alt="UAV orthophoto mapping" loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div
+                    class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
+                    09 · Photogrammetry</div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">UAV &amp; Orthophoto
+                      Mapping</h3>
+                    <p class="text-sm text-white/65 leading-relaxed">Aerial imagery connected with elevation products
+                      and
+                      orthophoto processing.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-2"><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">UAV</span><span
+                      class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Ortho</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
             <div class="max-w-2xl space-y-3"><span
-                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[SELECTED WORK]</span>
-              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">Different
-                datasets. One standard of precision.</h2>
-              <p class="text-sm sm:text-base text-white/65">These examples show the kinds of geospatial outputs that can
-                be built from processed survey, LiDAR, imagery and spatial information. The emphasis is on structure,
-                clarity and downstream usability.</p>
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[BEYOND THE PICTURE]</span>
+              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl text-gradient-signature">The real
+                project is what happens after the image.</h2>
+              <p class="text-sm sm:text-base text-white/65">Every visual in this portfolio represents a processing path:
+                organize the data, classify it, extract meaning, validate it and deliver it in a format the next team
+                can
+                use.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="glass-panel rounded-2xl p-5 space-y-2">
+                <div class="text-xs font-mono text-[#43e49a]">01</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Raw spatial data</h3>
+                <p class="text-xs text-white/65">Point clouds · imagery · survey outputs</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-5 space-y-2">
+                <div class="text-xs font-mono text-[#43e49a]">02</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Structured information
+                </h3>
+                <p class="text-xs text-white/65">Classes · features · surfaces · assets</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-5 space-y-2">
+                <div class="text-xs font-mono text-[#43e49a]">03</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Engineering outputs</h3>
+                <p class="text-xs text-white/65">GIS · CAD · BIM · terrain models</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-5 space-y-2">
+                <div class="text-xs font-mono text-[#43e49a]">04</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Decision support</h3>
+                <p class="text-xs text-white/65">Risk · corridor · vegetation · analysis</p>
+              </div>
+            </div>
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center space-y-5"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[HAVE A DATASET?]</span>
+              <h2
+                class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-4xl text-white max-w-3xl mx-auto">
+                Let&#x27;s turn your next survey into something your project can actually use.</h2>
+              <p class="text-sm sm:text-base text-white/65 max-w-xl mx-auto">Share the data, scope and expected
+                deliverable. We&#x27;ll help shape the processing workflow.</p>
+              <div class="flex flex-wrap justify-center gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
+                  href="./booking"><span>Book a Consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm" href="./contact"><span>Contact
+                    GeoProcess</span></a></div>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2"><button type="button"
-              class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-[#19b77a] text-white shadow-[0_0_20px_rgba(25,183,122,0.35)]">All
-              Projects</button><button type="button"
-              class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">LiDAR</button><button
-              type="button"
-              class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">GIS</button><button
-              type="button"
-              class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">3D
-              / BIM</button><button type="button"
-              class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">Terrain</button><button
-              type="button"
-              class="px-4 py-2 rounded-lg text-xs font-mono transition-all cursor-pointer bg-white/5 border border-white/10 text-white/65 hover:text-white">Utilities</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/pwline-new.jpg"
-                  alt="Powerline corridor LiDAR analysis" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  01 · Utility Intelligence</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Powerline Corridor
-                    Analysis</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">3D corridor intelligence for structures, conductors,
-                    terrain and surrounding vegetation.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">LiDAR</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Powerline</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Risk</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/2-new.jpeg"
-                  alt="Utility and substation spatial modeling" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  02 · Infrastructure</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Utility &amp;
-                    Substation Modeling</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Spatial visualization of lines, structures, terrain
-                    and site context.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">3D</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">GIS</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img
-                  src="./assets/images/advanced-classification.jpg" alt="Advanced LiDAR point cloud classification"
-                  loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  03 · Classification</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Advanced Point-Cloud
-                    Classification</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Dense scenes separated into usable ground,
-                    vegetation, building and infrastructure classes.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Point
-                    Cloud</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">QA</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img
-                  src="./assets/images/enterprise-gis-web-mapping.jpg" alt="Enterprise GIS web mapping" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  04 · Spatial Intelligence</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Enterprise GIS &amp;
-                    Web Mapping</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Map-based spatial information organized for
-                    visualization, management and analysis.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">GIS</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Web
-                    Map</span></div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/dsm-new.jpg"
-                  alt="Digital surface model" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  05 · Surface Modeling</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Digital Surface
-                    Modeling</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Surface representation for terrain, landscape and
-                    spatial analysis.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">DSM</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Terrain</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/dtm-new.jpg"
-                  alt="Digital terrain model" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  06 · Bare Earth</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Digital Terrain
-                    Modeling</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Bare-earth terrain representation prepared for
-                    mapping and engineering analysis.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">DTM</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">DEM</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/gis-service-new.jpg"
-                  alt="GIS danger zone mapping" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  07 · Analytics</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Danger-Zone Mapping
-                  </h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Measured corridor segments and vegetation-risk
-                    outputs translated into GIS.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">GIS</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Vegetation</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img src="./assets/images/BIM.jpg"
-                  alt="3D CAD BIM modeling" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  08 · Engineering</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">3D CAD / BIM Modeling
-                  </h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Structured building geometry prepared for engineering
-                    and modeling workflows.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">CAD</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">BIM</span>
-                </div>
-              </div>
-            </article>
-            <article class="group glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col">
-              <div class="relative h-56 overflow-hidden bg-[#0a1d26]"><img
-                  src="./assets/images/orthophoto-uav-mapping.png" alt="UAV orthophoto mapping" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div
-                  class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#041018]/85 border border-white/15 text-[11px] font-mono text-[#55d5ff]">
-                  09 · Photogrammetry</div>
-              </div>
-              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">UAV &amp; Orthophoto
-                    Mapping</h3>
-                  <p class="text-sm text-white/65 leading-relaxed">Aerial imagery connected with elevation products and
-                    orthophoto processing.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5 pt-2"><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">UAV</span><span
-                    class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#43e49a]">Ortho</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-2xl space-y-3"><span
-              class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[BEYOND THE PICTURE]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl text-gradient-signature">The real
-              project is what happens after the image.</h2>
-            <p class="text-sm sm:text-base text-white/65">Every visual in this portfolio represents a processing path:
-              organize the data, classify it, extract meaning, validate it and deliver it in a format the next team can
-              use.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="glass-panel rounded-2xl p-5 space-y-2">
-              <div class="text-xs font-mono text-[#43e49a]">01</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Raw spatial data</h3>
-              <p class="text-xs text-white/65">Point clouds · imagery · survey outputs</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 space-y-2">
-              <div class="text-xs font-mono text-[#43e49a]">02</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Structured information
-              </h3>
-              <p class="text-xs text-white/65">Classes · features · surfaces · assets</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 space-y-2">
-              <div class="text-xs font-mono text-[#43e49a]">03</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Engineering outputs</h3>
-              <p class="text-xs text-white/65">GIS · CAD · BIM · terrain models</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-5 space-y-2">
-              <div class="text-xs font-mono text-[#43e49a]">04</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Decision support</h3>
-              <p class="text-xs text-white/65">Risk · corridor · vegetation · analysis</p>
-            </div>
-          </div>
-          <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center space-y-5"><span
-              class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[HAVE A DATASET?]</span>
-            <h2
-              class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-4xl text-white max-w-3xl mx-auto">
-              Let&#x27;s turn your next survey into something your project can actually use.</h2>
-            <p class="text-sm sm:text-base text-white/65 max-w-xl mx-auto">Share the data, scope and expected
-              deliverable. We&#x27;ll help shape the processing workflow.</p>
-            <div class="flex flex-wrap justify-center gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
-                href="./booking"><span>Book a Consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
-                  height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm" href="./contact"><span>Contact
-                  GeoProcess</span></a></div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   </div>
   <footer class="relative z-20 border-t border-white/10 bg-[#041018] overflow-hidden">
@@ -536,34 +552,44 @@
               <circle cx="12" cy="12" r="2"></circle>
               <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
               <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
-            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span></div>
+            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span>
+          </div>
         </div>
         <div class="lg:col-span-3">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Services</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./lidar">LiDAR Processing</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./lidar">LiDAR Processing</a>
+            </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors"
                 href="./photogrammetry">Photogrammetry</a></li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./gis">GIS Mapping</a></li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./webgis">WebGIS</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./cad">CAD Conversion</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./bim">BIM / Scan-to-BIM</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./cad">CAD Conversion</a>
+            </li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./bim">BIM / Scan-to-BIM</a>
+            </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./mobile-mapping">Mobile
                 Mapping</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./3d-mapping">3D Mapping</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./3d-mapping">3D Mapping</a>
+            </li>
           </ul>
         </div>
         <div class="lg:col-span-2">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Explore</h3>
           <ul class="space-y-2.5 text-sm">
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./index">Home</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./about">About GeoProcess</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./services">All Services</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./projects">Projects Portfolio</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./about">About GeoProcess</a>
             </li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./videos">Visual Workflows</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./services">All Services</a>
             </li>
-            <li><a href="./study" class="text-white/65 hover:text-[#43e49a] transition-colors">Geospatial Study Hub</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./projects">Projects
+                Portfolio</a>
+            </li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./videos">Visual
+                Workflows</a>
+            </li>
+            <li><a href="./study" class="text-white/65 hover:text-[#43e49a] transition-colors">Geospatial Study
+                Hub</a>
             </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./index#faqs">FAQs</a></li>
           </ul>
@@ -622,6 +648,7 @@
     </div>
   </footer>
   <script src="./js/site.js"></script>
+  <script src="./js/scroll-reveal.js" defer></script>
   <script src="./js/ai-config.js" defer></script>
   <script src="./js/ai-assistant.js" defer></script>
 </body>

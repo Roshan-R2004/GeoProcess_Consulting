@@ -41,7 +41,7 @@
   <!-- Shared site chrome only (header + footer). Everything on this page is styled below. -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages/service-dropdown.css">
-  <!-- <link rel="stylesheet" href="css/ai-assistant.css"> -->
+  <!-- -->
   <style>
     /* site chrome sizing (shared header/footer) */
     .site-nav,
@@ -1463,12 +1463,14 @@
         display: none !important
       }
     }
-  </style>
+  
+.sh-stage { display: none !important; }
+</style>
   <link rel="stylesheet" href="./css/pages/floating-background.css">
   <link rel="stylesheet" href="./css/study-transparent.css">
   <link rel="stylesheet" href="./css/preloader.css" />
   <script>try { if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen"); } catch (e) { }</script>
-</head>
+<link rel="stylesheet" href="./css/ai-assistant.css" /></head>
 
 <body class="study has-floating-bg">
   <div class="page-transition-curtain" id="page-curtain">
@@ -1543,7 +1545,7 @@
   </header>
 
   <section class="sh-hero" id="top">
-    <div class="sh-stage" aria-hidden="true"><canvas id="scan"></canvas></div>
+    
     <div class="wrap sh-in">
       <h1>From laser pulse to finished map</h1>
       <p class="sh-lead">Learn LiDAR, GIS, photogrammetry, BIM and Python in order, then look anything up in 18 full
@@ -88630,13 +88632,12 @@
     })();
   </script>
   <script src="js/main.js" defer></script>
-  <script src="js/ai-config.js" defer></script>
-  <!-- <script src="js/ai-assistant.js" defer></script> -->
+  <!-- -->
   <script src="js/service-navigation.js" defer></script>
   <script src="js/email-client-picker.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="./js/floating-background.js"></script>
   <script src="./js/glass-3d.js"></script>
-</body>
+<script src="./js/ai-config.js" defer></script><script src="./js/ai-assistant.js" defer></script></body>
 
 </html>

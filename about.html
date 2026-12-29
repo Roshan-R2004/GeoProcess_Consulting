@@ -31,9 +31,11 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="./css/theme.css" />
   <link rel="stylesheet" href="./css/fixes.css" />
-  <link rel="stylesheet" href="./css/ai-assistant.css" />
   <link rel="stylesheet" href="./css/preloader.css" />
-  <script>try {if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen");} catch (e) { }</script>
+  <script>try { if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen"); } catch (e) { }</script>
+  <link rel="stylesheet" href="./css/parallax.css" />
+  <link rel="stylesheet" href="./css/scroll-reveal.css" />
+  <link rel="stylesheet" href="./css/ai-assistant.css" />
 </head>
 
 <body class="min-h-screen bg-[#041018] text-[#ecf8f4] antialiased selection:bg-[#19b77a] selection:text-white">
@@ -162,6 +164,11 @@
   <div class="relative z-10">
     <main>
       <section class="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-[#06131b] overflow-hidden border-b border-white/10">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover hero-bg-video scale-[1.02]">
+          <source src="./assets/videos/About_01.mp4" type="video/mp4" />
+        </video>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-bg-overlay"></div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 space-grid-bg opacity-55"></div>
         <div aria-hidden="true"
           class="pointer-events-none absolute -top-20 right-1/4 w-[460px] h-[460px] rounded-full bg-[#19b77a]/18 blur-[140px]">
@@ -172,7 +179,8 @@
               class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#19b77a]/40 bg-[#19b77a]/10">
               <span class="w-2 h-2 rounded-full bg-[#43e49a]"></span><span
                 class="text-[11px] font-mono uppercase tracking-widest text-[#43e49a]">GEOSPATIAL DATA PROCESSING ·
-                ENGINEERING INTELLIGENCE</span></div>
+                ENGINEERING INTELLIGENCE</span>
+            </div>
             <h1
               class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-5xl leading-[1.08] tracking-tight text-white">
               We don&#x27;t just process data. We make it usable.</h1>
@@ -202,304 +210,348 @@
           </div>
           <div class="lg:col-span-5">
             <figure class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
-              <div class="flex items-center justify-between text-[11px] font-mono text-white/60"><span
-                  class="text-[#55d5ff]">GEOSPATIAL TELEMETRY // PROCESSING LAYER</span><span
-                  class="inline-flex items-center gap-1.5 text-[#43e49a]"><span
-                    class="w-1.5 h-1.5 rounded-full bg-[#43e49a] animate-pulse"></span>GPC</span></div>
-              <div
-                class="relative aspect-[16/10] rounded-xl overflow-hidden border border-white/12 bg-[#071923] flex items-center justify-center">
+
+              <!-- Status Header -->
+              <div class="flex items-center justify-between text-[11px] font-mono text-white/60">
+                <span class="text-[#55d5ff]">GEOSPATIAL TELEMETRY // PROCESSING LAYER</span>
+                <span class="inline-flex items-center gap-1.5 text-[#43e49a]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#43e49a] animate-pulse"></span>GPC
+                </span>
+              </div>
+
+              <!-- Combined Single Container (Image + Motion Overlay in one place) -->
+              <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-white/12 bg-[#071923]">
+
+                <!-- Bottom Layer: Team Image -->
+                <img src="./assets/images/about-team.jpg" alt="GeoProcess Consulting team and geospatial workflow"
+                  class="w-full h-full object-cover" />
+
+                <!-- Top Layer: Semi-transparent Gradient & Radar Motion -->
                 <div
-                  class="relative w-full h-full flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(25,183,122,0.22)_0%,rgba(4,16,24,0.95)_75%)]">
+                  class="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(25,183,122,0.22)_0%,rgba(4,16,24,0.75)_85%)]">
                   <div
-                    class="w-44 h-44 rounded-full border border-[#19b77a]/40 flex items-center justify-center animate-pulse">
-                    <div class="w-28 h-28 rounded-full border border-[#55d5ff]/50 flex items-center justify-center">
+                    class="w-44 h-44 rounded-full border border-[#19b77a]/50 flex items-center justify-center animate-pulse">
+                    <div class="w-28 h-28 rounded-full border border-[#55d5ff]/60 flex items-center justify-center">
                       <div class="w-3.5 h-3.5 rounded-full bg-[#43e49a] shadow-[0_0_20px_#43e49a]"></div>
                     </div>
                   </div>
                 </div>
+
+                <!-- Optional Card Overlay -->
                 <div aria-hidden="true" class="pointer-events-none absolute inset-0 media-card-overlay"></div>
-                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5"><span
-                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#041018]/80 border border-white/15 text-[#55d5ff]">POINT
-                    CLOUD</span><span
-                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#041018]/80 border border-white/15 text-[#55d5ff]">ENGINEERING
-                    DATA</span><span
-                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#041018]/80 border border-white/15 text-[#55d5ff]">GIS
-                    INTELLIGENCE</span></div>
+
+                <!-- Top Left Badges -->
+                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                  <span
+                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#041018]/85 border border-white/15 text-[#55d5ff]">POINT
+                    CLOUD</span>
+                  <span
+                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#041018]/85 border border-white/15 text-[#55d5ff]">ENGINEERING
+                    DATA</span>
+                  <span
+                    class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#041018]/85 border border-white/15 text-[#55d5ff]">GIS
+                    INTELLIGENCE</span>
+                </div>
+
+                <!-- Bottom Left Pill -->
                 <div
-                  class="absolute bottom-3 left-3 text-[11px] font-mono px-2.5 py-1 rounded bg-[#19b77a]/85 text-white">
-                  DATA → INTELLIGENCE</div>
+                  class="absolute bottom-3 left-3 text-[11px] font-mono px-2.5 py-1 rounded bg-[#19b77a]/90 text-white">
+                  DATA → INTELLIGENCE
+                </div>
+
               </div>
-              <figcaption class="text-xs text-white/65 leading-relaxed"><span
-                  class="font-mono text-[#43e49a] mr-2">PRECISION PIPELINE</span>From raw survey capture to structured
-                engineering deliverables.</figcaption>
+
+              <!-- Caption -->
+              <figcaption class="text-xs text-white/65 leading-relaxed">
+                <span class="font-mono text-[#43e49a] mr-2">PRECISION PIPELINE</span>From raw survey capture to
+                structured engineering deliverables.
+              </figcaption>
+
             </figure>
           </div>
+
+
         </div>
       </section>
-      <section class="py-20 bg-[#041018]">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[WHO
-              WE ARE]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">The layer
-              between capture and consequence.</h2>
-            <p class="text-base text-white/65 leading-relaxed">Surveying and sensing technologies can produce enormous
-              amounts of information. The real value begins when that information is cleaned, classified, modeled,
-              checked and converted into a form that supports a real project.</p>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-6 glass-panel rounded-3xl p-4">
-              <div class="relative rounded-2xl overflow-hidden border border-white/10"><img
-                  src="./assets/images/about-team.jpg" alt="GeoProcess Consulting team and geospatial workflow"
-                  class="w-full h-auto object-cover" />
-                <div
-                  class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-[#041018]/85 border border-white/15 text-xs font-mono text-[#55d5ff]">
-                  DATA → DECISION · Structured. Verified. Ready.</div>
+      <div class="gp-body-parallax" style="--gp-parallax-img: url('../assets/images/Contour.jpg');">
+        <section class="py-20 bg-[#041018]">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[WHO
+                WE ARE]</span>
+              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">The layer
+                between capture and consequence.</h2>
+              <p class="text-base text-white/65 leading-relaxed">Surveying and sensing technologies can produce enormous
+                amounts of information. The real value begins when that information is cleaned, classified, modeled,
+                checked and converted into a form that supports a real project.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-6 glass-panel rounded-3xl p-4">
+                <div class="relative rounded-2xl overflow-hidden border border-white/10"><img
+                    src="./assets/images/about-team.jpg" alt="GeoProcess Consulting team and geospatial workflow"
+                    class="w-full h-auto object-cover" />
+                  <div
+                    class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-[#041018]/85 border border-white/15 text-xs font-mono text-[#55d5ff]">
+                    DATA → DECISION · Structured. Verified. Ready.</div>
+                </div>
+              </div>
+              <div class="lg:col-span-6 space-y-5">
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white">Built
+                  around
+                  what happens after the survey.</h3>
+                <p class="text-base text-white/70 leading-relaxed">Our operating model is deliberately focused. We can
+                  work from supplied LiDAR, point clouds, aerial imagery and other survey outputs, then take
+                  responsibility for the processing layer: classification, feature extraction, terrain modeling, GIS
+                  structuring, 3D mapping and engineering-ready delivery.</p>
+                <p class="text-base text-white/70 leading-relaxed">That means the output is not simply a beautiful
+                  visualization. It can become a classified point cloud, a DTM or DSM, a GIS asset layer, a CAD drawing,
+                  a
+                  3D model, a corridor analysis or a decision-support dataset.</p>
+                <blockquote
+                  class="rounded-2xl border-l-4 border-[#43e49a] bg-white/[0.04] p-5 text-base italic text-[#ecf8f4]">
+                  “The
+                  best geospatial deliverable is the one that makes the next engineering or operational decision
+                  easier.”
+                </blockquote>
               </div>
             </div>
-            <div class="lg:col-span-6 space-y-5">
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white">Built around
-                what happens after the survey.</h3>
-              <p class="text-base text-white/70 leading-relaxed">Our operating model is deliberately focused. We can
-                work from supplied LiDAR, point clouds, aerial imagery and other survey outputs, then take
-                responsibility for the processing layer: classification, feature extraction, terrain modeling, GIS
-                structuring, 3D mapping and engineering-ready delivery.</p>
-              <p class="text-base text-white/70 leading-relaxed">That means the output is not simply a beautiful
-                visualization. It can become a classified point cloud, a DTM or DSM, a GIS asset layer, a CAD drawing, a
-                3D model, a corridor analysis or a decision-support dataset.</p>
-              <blockquote
-                class="rounded-2xl border-l-4 border-[#43e49a] bg-white/[0.04] p-5 text-base italic text-[#ecf8f4]">“The
-                best geospatial deliverable is the one that makes the next engineering or operational decision easier.”
-              </blockquote>
+          </div>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[WHAT WE TURN DATA INTO]</span>
+              <h2
+                class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-gradient-signature">
+                From millions of points to meaningful structure.</h2>
+              <p class="text-base text-white/65">Our capabilities are connected. Each discipline strengthens the next,
+                allowing one source dataset to serve multiple downstream requirements.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">01 · POINT CLOUD</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">LiDAR Classification
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Ground, vegetation, buildings and infrastructure
+                  organized into clean, usable classes.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">02 · TERRAIN</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">DTM / DSM / DEM</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Bare-earth and surface models prepared for mapping,
+                  engineering and spatial analysis.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">03 · GIS</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Spatial Intelligence
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Features, attributes and relationships structured for
+                  GIS
+                  databases and operational workflows.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">04 · 3D</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Mapping &amp; Modeling
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">3D feature extraction and structured models for
+                  visualization, analysis and downstream design.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">05 · ENGINEERING</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">CAD / BIM Outputs</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Engineering-ready information prepared for CAD, BIM and
+                  project delivery environments.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">06 · UTILITIES</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Corridor Analytics</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Powerline, vegetation and infrastructure relationships
+                  analyzed in three dimensions.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">07 · MAPPING</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Photogrammetry</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Aerial imagery and elevation products connected into
+                  consistent spatial deliverables.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
+                <div class="text-[11px] font-mono text-[#55d5ff]">08 · QUALITY</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">QA / Verification</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Structured review before delivery so the final dataset
+                  can be trusted downstream.</p>
+              </article>
             </div>
           </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span
-              class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[WHAT WE TURN DATA INTO]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-gradient-signature">
-              From millions of points to meaningful structure.</h2>
-            <p class="text-base text-white/65">Our capabilities are connected. Each discipline strengthens the next,
-              allowing one source dataset to serve multiple downstream requirements.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">01 · POINT CLOUD</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">LiDAR Classification</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Ground, vegetation, buildings and infrastructure
-                organized into clean, usable classes.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">02 · TERRAIN</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">DTM / DSM / DEM</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Bare-earth and surface models prepared for mapping,
-                engineering and spatial analysis.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">03 · GIS</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Spatial Intelligence</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Features, attributes and relationships structured for GIS
-                databases and operational workflows.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">04 · 3D</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Mapping &amp; Modeling
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">3D feature extraction and structured models for
-                visualization, analysis and downstream design.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">05 · ENGINEERING</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">CAD / BIM Outputs</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Engineering-ready information prepared for CAD, BIM and
-                project delivery environments.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">06 · UTILITIES</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Corridor Analytics</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Powerline, vegetation and infrastructure relationships
-                analyzed in three dimensions.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">07 · MAPPING</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Photogrammetry</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Aerial imagery and elevation products connected into
-                consistent spatial deliverables.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-5 space-y-2.5">
-              <div class="text-[11px] font-mono text-[#55d5ff]">08 · QUALITY</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">QA / Verification</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Structured review before delivery so the final dataset
-                can be trusted downstream.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[OUR
-              PRODUCTION PHILOSOPHY]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">One pipeline.
-              Multiple outcomes.</h2>
-            <p class="text-base text-white/65">We think in workflows rather than isolated files. The same geospatial
-              foundation can support mapping, analysis, engineering, asset management and operational decisions.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="glass-panel rounded-2xl p-6 space-y-2">
-              <div class="text-2xl font-mono font-bold text-[#43e49a]">01</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Receive</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Survey outputs, point clouds, imagery and project
-                specifications.</p>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[OUR
+                PRODUCTION PHILOSOPHY]</span>
+              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">One
+                pipeline.
+                Multiple outcomes.</h2>
+              <p class="text-base text-white/65">We think in workflows rather than isolated files. The same geospatial
+                foundation can support mapping, analysis, engineering, asset management and operational decisions.</p>
             </div>
-            <div class="glass-panel rounded-2xl p-6 space-y-2">
-              <div class="text-2xl font-mono font-bold text-[#43e49a]">02</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Understand</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Coordinate systems, scope, accuracy, classification and
-                delivery requirements.</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-6 space-y-2">
-              <div class="text-2xl font-mono font-bold text-[#43e49a]">03</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Process</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Clean, classify, extract and model the spatial
-                information.</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-6 space-y-2">
-              <div class="text-2xl font-mono font-bold text-[#43e49a]">04</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Analyze</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Turn geometry into terrain, corridor, vegetation and
-                asset intelligence.</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-6 space-y-2">
-              <div class="text-2xl font-mono font-bold text-[#43e49a]">05</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Validate</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Review accuracy, completeness, topology and
-                project-specific requirements.</p>
-            </div>
-            <div class="glass-panel rounded-2xl p-6 space-y-2">
-              <div class="text-2xl font-mono font-bold text-[#43e49a]">06</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Deliver</h3>
-              <p class="text-sm text-white/65 leading-relaxed">GIS, CAD, BIM, 3D, reports and structured datasets ready
-                for use.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="glass-panel rounded-2xl p-6 space-y-2">
+                <div class="text-2xl font-mono font-bold text-[#43e49a]">01</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Receive</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Survey outputs, point clouds, imagery and project
+                  specifications.</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-6 space-y-2">
+                <div class="text-2xl font-mono font-bold text-[#43e49a]">02</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Understand</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Coordinate systems, scope, accuracy, classification and
+                  delivery requirements.</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-6 space-y-2">
+                <div class="text-2xl font-mono font-bold text-[#43e49a]">03</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Process</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Clean, classify, extract and model the spatial
+                  information.</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-6 space-y-2">
+                <div class="text-2xl font-mono font-bold text-[#43e49a]">04</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Analyze</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Turn geometry into terrain, corridor, vegetation and
+                  asset intelligence.</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-6 space-y-2">
+                <div class="text-2xl font-mono font-bold text-[#43e49a]">05</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Validate</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Review accuracy, completeness, topology and
+                  project-specific requirements.</p>
+              </div>
+              <div class="glass-panel rounded-2xl p-6 space-y-2">
+                <div class="text-2xl font-mono font-bold text-[#43e49a]">06</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Deliver</h3>
+                <p class="text-sm text-white/65 leading-relaxed">GIS, CAD, BIM, 3D, reports and structured datasets
+                  ready
+                  for use.</p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[WHY THE
-              DISTINCTION MATTERS]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">We are a
-              processing &amp; intelligence partner.</h2>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="glass-panel rounded-3xl p-7 space-y-4"><span
-                class="text-xs font-mono uppercase tracking-widest text-[#55d5ff]">OUR POSITION</span>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">After capture, before
-                decision.</h3>
-              <p class="text-sm text-white/65 leading-relaxed">We focus on the complex middle layer where raw spatial
-                information becomes structured, checked and useful.</p>
-              <ul class="space-y-2.5 pt-2">
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Data processing rather than field surveying</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Classification rather than raw point-cloud delivery</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Analysis rather than static visualization</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Engineering-ready outputs rather than isolated files</span></li>
-              </ul>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[WHY THE
+                DISTINCTION MATTERS]</span>
+              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">We are a
+                processing &amp; intelligence partner.</h2>
             </div>
-            <div class="glass-panel rounded-3xl p-7 space-y-4"><span
-                class="text-xs font-mono uppercase tracking-widest text-[#55d5ff]">THE OUTCOME</span>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">More than a map.</h3>
-              <p class="text-sm text-white/65 leading-relaxed">A well-structured geospatial dataset can become the
-                foundation for many downstream activities.</p>
-              <ul class="space-y-2.5 pt-2">
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Asset inventories</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Terrain and corridor analysis</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Vegetation risk assessment</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>GIS and CAD workflows</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>3D / BIM environments</span></li>
-                <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="m9 12 2 2 4-4"></path>
-                  </svg><span>Operational decision support</span></li>
-              </ul>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="glass-panel rounded-3xl p-7 space-y-4"><span
+                  class="text-xs font-mono uppercase tracking-widest text-[#55d5ff]">OUR POSITION</span>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">After capture, before
+                  decision.</h3>
+                <p class="text-sm text-white/65 leading-relaxed">We focus on the complex middle layer where raw spatial
+                  information becomes structured, checked and useful.</p>
+                <ul class="space-y-2.5 pt-2">
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Data processing rather than field surveying</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Classification rather than raw point-cloud delivery</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Analysis rather than static visualization</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Engineering-ready outputs rather than isolated files</span></li>
+                </ul>
+              </div>
+              <div class="glass-panel rounded-3xl p-7 space-y-4"><span
+                  class="text-xs font-mono uppercase tracking-widest text-[#55d5ff]">THE OUTCOME</span>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">More than a map.</h3>
+                <p class="text-sm text-white/65 leading-relaxed">A well-structured geospatial dataset can become the
+                  foundation for many downstream activities.</p>
+                <ul class="space-y-2.5 pt-2">
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Asset inventories</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Terrain and corridor analysis</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Vegetation risk assessment</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>GIS and CAD workflows</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>3D / BIM environments</span></li>
+                  <li class="flex items-start gap-2.5 text-sm text-white/80"><svg xmlns="http://www.w3.org/2000/svg"
+                      width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"
+                      class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg><span>Operational decision support</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center space-y-5 mt-8"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[LET&#x27;S BUILD FROM THE
+                DATA]</span>
+              <h2
+                class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-4xl text-white max-w-3xl mx-auto">
+                Have the survey data? Let&#x27;s turn it into something your team can use.</h2>
+              <p class="text-sm sm:text-base text-white/65 max-w-2xl mx-auto">Tell us what you have, what you need to
+                extract, and what the final deliverable must support. We can shape the processing workflow around the
+                project.</p>
+              <div class="flex flex-wrap justify-center gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
+                  href="./booking"><span>Book a Consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm" href="./contact"><span>Start a
+                    Conversation</span></a></div>
             </div>
           </div>
-          <div class="glass-panel rounded-3xl p-8 sm:p-12 text-center space-y-5 mt-8"><span
-              class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[LET&#x27;S BUILD FROM THE DATA]</span>
-            <h2
-              class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-4xl text-white max-w-3xl mx-auto">
-              Have the survey data? Let&#x27;s turn it into something your team can use.</h2>
-            <p class="text-sm sm:text-base text-white/65 max-w-2xl mx-auto">Tell us what you have, what you need to
-              extract, and what the final deliverable must support. We can shape the processing workflow around the
-              project.</p>
-            <div class="flex flex-wrap justify-center gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
-                href="./booking"><span>Book a Consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
-                  height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm" href="./contact"><span>Start a
-                  Conversation</span></a></div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   </div>
   <footer class="relative z-20 border-t border-white/10 bg-[#041018] overflow-hidden">
@@ -536,34 +588,44 @@
               <circle cx="12" cy="12" r="2"></circle>
               <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
               <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
-            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span></div>
+            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span>
+          </div>
         </div>
         <div class="lg:col-span-3">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Services</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./lidar">LiDAR Processing</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./lidar">LiDAR Processing</a>
+            </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors"
                 href="./photogrammetry">Photogrammetry</a></li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./gis">GIS Mapping</a></li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./webgis">WebGIS</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./cad">CAD Conversion</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./bim">BIM / Scan-to-BIM</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./cad">CAD Conversion</a>
+            </li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./bim">BIM / Scan-to-BIM</a>
+            </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./mobile-mapping">Mobile
                 Mapping</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./3d-mapping">3D Mapping</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./3d-mapping">3D Mapping</a>
+            </li>
           </ul>
         </div>
         <div class="lg:col-span-2">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Explore</h3>
           <ul class="space-y-2.5 text-sm">
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./index">Home</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./about">About GeoProcess</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./services">All Services</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./projects">Projects Portfolio</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./about">About GeoProcess</a>
             </li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./videos">Visual Workflows</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./services">All Services</a>
             </li>
-            <li><a href="./study" class="text-white/65 hover:text-[#43e49a] transition-colors">Geospatial Study Hub</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./projects">Projects
+                Portfolio</a>
+            </li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./videos">Visual
+                Workflows</a>
+            </li>
+            <li><a href="./study" class="text-white/65 hover:text-[#43e49a] transition-colors">Geospatial Study
+                Hub</a>
             </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./index#faqs">FAQs</a></li>
           </ul>
@@ -622,6 +684,7 @@
     </div>
   </footer>
   <script src="./js/site.js"></script>
+  <script src="./js/scroll-reveal.js" defer></script>
   <script src="./js/ai-config.js" defer></script>
   <script src="./js/ai-assistant.js" defer></script>
 </body>

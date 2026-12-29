@@ -31,9 +31,11 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="./css/theme.css" />
   <link rel="stylesheet" href="./css/fixes.css" />
-  <link rel="stylesheet" href="./css/ai-assistant.css" />
   <link rel="stylesheet" href="./css/preloader.css" />
   <script>try {if (sessionStorage.getItem("gp_preloader_seen") === "1") document.documentElement.classList.add("gp-preloader-seen");} catch (e) { }</script>
+  <link rel="stylesheet" href="./css/parallax.css" />
+  <link rel="stylesheet" href="./css/scroll-reveal.css" />
+  <link rel="stylesheet" href="./css/ai-assistant.css" />
 </head>
 
 <body class="min-h-screen bg-[#041018] text-[#ecf8f4] antialiased selection:bg-[#19b77a] selection:text-white">
@@ -162,6 +164,11 @@
   <div class="relative z-10">
     <main>
       <section class="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-[#06131b] overflow-hidden border-b border-white/10">
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+          class="pointer-events-none absolute inset-0 w-full h-full object-cover hero-bg-video scale-[1.02]">
+          <source src="./assets/videos/Storymaps.mp4" type="video/mp4" />
+        </video>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hero-bg-overlay"></div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 space-grid-bg opacity-55"></div>
         <div aria-hidden="true"
           class="pointer-events-none absolute -top-20 right-1/4 w-[460px] h-[460px] rounded-full bg-[#19b77a]/18 blur-[140px]">
@@ -172,7 +179,8 @@
               class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#19b77a]/40 bg-[#19b77a]/10">
               <span class="w-2 h-2 rounded-full bg-[#43e49a]"></span><span
                 class="text-[11px] font-mono uppercase tracking-widest text-[#43e49a]">3D DATA · MODELING · SPATIAL
-                VISUALIZATION</span></div>
+                VISUALIZATION</span>
+            </div>
             <h1
               class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-5xl leading-[1.08] tracking-tight text-white">
               Translate spatial data into clear 3D representations.</h1>
@@ -232,197 +240,214 @@
           </div>
         </div>
       </section>
-      <section class="py-20 bg-[#041018]">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[OUR
-              APPROACH]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">A structured
-              workflow from source data to usable deliverables.</h2>
-            <p class="text-base text-white/65 leading-relaxed">A useful 3D output starts with an agreed purpose,
-              coordinate reference, level of detail and target format. We align geometry, attributes and model
-              organization with how the client expects to view, measure, share or reuse the results.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
-              <div class="text-xs font-mono text-[#43e49a]">01 · INPUTS</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Source-data and scope
-                review</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Review source coverage, coordinate systems, point-cloud
-                density or imagery suitability, intended use and detail requirements.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
-              <div class="text-xs font-mono text-[#43e49a]">02 · BUILD</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">3D mapping and modeling
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">Prepare terrain, structure or asset representations
-                appropriate to the selected workflow and agreed level of detail.</p>
-            </article>
-            <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
-              <div class="text-xs font-mono text-[#43e49a]">03 · CHECK</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Geometry and exchange QA
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">Check model completeness, spatial reference, naming,
-                geometry quality and compatibility with the target GIS/CAD/BIM workflow.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
-          <div class="max-w-3xl space-y-3"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[3D
-              SPATIAL PRODUCTS]</span>
-            <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-gradient-signature">
-              Choose the 3D output for the job it must do.</h2>
-            <p class="text-base text-white/65 leading-relaxed">3D mapping can mean a classified point cloud, terrain
-              surface, textured mesh, building model or web-ready 3D scene. The right output depends on measurement
-              needs, visual quality, update frequency and target software.</p>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <article class="glass-panel rounded-2xl p-6 space-y-4">
-              <div class="text-xs font-mono text-[#55d5ff]">01 / TERRAIN</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">DTM, DSM and contour
-                products</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Prepare ground and surface representations from suitable
-                source data, review voids and artifacts, and confirm breaklines, contour interval and coordinate system
-                against the specification.</p>
-            </article>
-            <article class="glass-panel rounded-2xl p-6 space-y-4">
-              <div class="text-xs font-mono text-[#55d5ff]">02 / OBJECTS</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Point clouds, meshes and
-                features</h3>
-              <p class="text-sm text-white/65 leading-relaxed">Organize or derive 3D objects from LiDAR, photogrammetry
-                or other client-supplied data. Texture, semantic detail and geometric accuracy should be selected
-                according to the intended use.</p>
-            </article>
-            <article class="glass-panel rounded-2xl p-6 space-y-4">
-              <div class="text-xs font-mono text-[#55d5ff]">03 / PUBLISH</div>
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Exchange and visualization
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed">Prepare suitable exports for GIS, CAD, BIM or web
-                visualization where scoped, and balance detail with file size, tiling and interactive performance.</p>
-            </article>
-          </div>
-          <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
-            <div class="space-y-2">
-              <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#43e49a]">Quality checks:</h3>
-              <p class="text-sm text-white/70 leading-relaxed max-w-4xl">Coordinate alignment, vertical reference,
-                scale, mesh holes, duplicate geometry, texture seams, feature naming and the ability to open the output
-                in its intended target application.</p>
+      <div class="gp-body-parallax" style="--gp-parallax-img: url('../assets/images/Contour.jpg');">
+        <section class="py-20 bg-[#041018]">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[OUR
+                APPROACH]</span>
+              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-white">A structured
+                workflow from source data to usable deliverables.</h2>
+              <p class="text-base text-white/65 leading-relaxed">A useful 3D output starts with an agreed purpose,
+                coordinate reference, level of detail and target format. We align geometry, attributes and model
+                organization with how the client expects to view, measure, share or reuse the results.</p>
             </div>
-            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2"><span
-                class="text-xs font-mono uppercase text-white/45 mr-2">Related workflows:</span><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./lidar">LiDAR Processing</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./photogrammetry">Photogrammetry</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./webgis">WebGIS</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./bim">BIM / Scan-to-BIM</a><a
-                class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
-                href="./services">All Services</a></div>
-          </div>
-        </div>
-      </section>
-      <section class="py-20 bg-[#041018] border-t border-white/5">
-        <div class="w-[88%] max-w-[1360px] mx-auto space-y-16">
-          <div class="space-y-8">
-            <div class="max-w-2xl space-y-2"><span
-                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[VISUAL WORKFLOW / EXAMPLE
-                OUTPUTS]</span>
-              <h2 class="font-[family-name:var(--font-display)] font-black text-3xl text-white">See the data take shape.
-              </h2>
-              <p class="text-sm text-white/65">Illustrative outputs from related geospatial workflows. Final
-                deliverables are agreed to the project specification.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <figure class="glass-panel rounded-2xl p-4 space-y-3">
-                <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
-                    src="./assets/images/Ortho.jpg" alt="Orthophoto base for spatial modeling" loading="lazy"
-                    class="w-full h-full object-cover" /></div>
-                <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
-                    class="font-mono text-[#43e49a]">ORTHOIMAGERY</span><span class="text-white/70">Orthophoto base for
-                    spatial modeling</span></figcaption>
-              </figure>
-              <figure class="glass-panel rounded-2xl p-4 space-y-3">
-                <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
-                    src="./assets/images/2-new.jpeg" alt="3D geospatial visualization for project context"
-                    loading="lazy" class="w-full h-full object-cover" /></div>
-                <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
-                    class="font-mono text-[#43e49a]">3D VISUALIZATION</span><span class="text-white/70">3D geospatial
-                    visualization for project context</span></figcaption>
-              </figure>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
+                <div class="text-xs font-mono text-[#43e49a]">01 · INPUTS</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Source-data and scope
+                  review</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Review source coverage, coordinate systems, point-cloud
+                  density or imagery suitability, intended use and detail requirements.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
+                <div class="text-xs font-mono text-[#43e49a]">02 · BUILD</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">3D mapping and modeling
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Prepare terrain, structure or asset representations
+                  appropriate to the selected workflow and agreed level of detail.</p>
+              </article>
+              <article class="glass-panel glass-panel-hover rounded-2xl p-6 space-y-3">
+                <div class="text-xs font-mono text-[#43e49a]">03 · CHECK</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Geometry and exchange QA
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Check model completeness, spatial reference, naming,
+                  geometry quality and compatibility with the target GIS/CAD/BIM workflow.</p>
+              </article>
             </div>
           </div>
-          <div class="glass-panel rounded-3xl p-7 sm:p-10 space-y-6">
-            <div class="space-y-2"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[TYPICAL
-                DELIVERABLES]</span>
-              <h2 class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-3xl text-white">Outputs
-                aligned to the project specification.</h2>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-10">
+            <div class="max-w-3xl space-y-3"><span
+                class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[3D
+                SPATIAL PRODUCTS]</span>
+              <h2
+                class="font-[family-name:var(--font-display)] font-black text-3xl sm:text-4xl text-gradient-signature">
+                Choose the 3D output for the job it must do.</h2>
+              <p class="text-base text-white/65 leading-relaxed">3D mapping can mean a classified point cloud, terrain
+                surface, textured mesh, building model or web-ready 3D scene. The right output depends on measurement
+                needs, visual quality, update frequency and target software.</p>
             </div>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>3D mapped features and models</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Terrain and surface representations</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Point-cloud-derived asset geometry</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>GIS/CAD-compatible outputs where scoped</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Model metadata and organization</span></li>
-              <li
-                class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                  class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg><span>Visual and structural QA notes</span></li>
-            </ul>
-            <p class="text-xs text-white/55 leading-relaxed">The level of detail and measurement tolerances depend on
-              the supplied data and the intended application; these are established in the project specification.</p>
-            <div class="flex flex-wrap gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
-                href="./booking"><span>Book a consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
-                  height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm"
-                href="./contact#project-enquiry"><span>Contact GeoProcess Consulting</span></a></div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <article class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-mono text-[#55d5ff]">01 / TERRAIN</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">DTM, DSM and contour
+                  products</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Prepare ground and surface representations from
+                  suitable
+                  source data, review voids and artifacts, and confirm breaklines, contour interval and coordinate
+                  system
+                  against the specification.</p>
+              </article>
+              <article class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-mono text-[#55d5ff]">02 / OBJECTS</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Point clouds, meshes and
+                  features</h3>
+                <p class="text-sm text-white/65 leading-relaxed">Organize or derive 3D objects from LiDAR,
+                  photogrammetry
+                  or other client-supplied data. Texture, semantic detail and geometric accuracy should be selected
+                  according to the intended use.</p>
+              </article>
+              <article class="glass-panel rounded-2xl p-6 space-y-4">
+                <div class="text-xs font-mono text-[#55d5ff]">03 / PUBLISH</div>
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Exchange and
+                  visualization
+                </h3>
+                <p class="text-sm text-white/65 leading-relaxed">Prepare suitable exports for GIS, CAD, BIM or web
+                  visualization where scoped, and balance detail with file size, tiling and interactive performance.</p>
+              </article>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="space-y-2">
+                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#43e49a]">Quality checks:</h3>
+                <p class="text-sm text-white/70 leading-relaxed max-w-4xl">Coordinate alignment, vertical reference,
+                  scale, mesh holes, duplicate geometry, texture seams, feature naming and the ability to open the
+                  output
+                  in its intended target application.</p>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2"><span
+                  class="text-xs font-mono uppercase text-white/45 mr-2">Related workflows:</span><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./lidar">LiDAR Processing</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./photogrammetry">Photogrammetry</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./webgis">WebGIS</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./bim">BIM / Scan-to-BIM</a><a
+                  class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-[#19b77a] text-xs text-white/80 hover:text-white transition-colors"
+                  href="./services">All Services</a></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section class="py-20 bg-[#041018] border-t border-white/5">
+          <div class="w-[88%] max-w-[1360px] mx-auto space-y-16">
+            <div class="space-y-8">
+              <div class="max-w-2xl space-y-2"><span
+                  class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[VISUAL WORKFLOW / EXAMPLE
+                  OUTPUTS]</span>
+                <h2 class="font-[family-name:var(--font-display)] font-black text-3xl text-white">See the data take
+                  shape.
+                </h2>
+                <p class="text-sm text-white/65">Illustrative outputs from related geospatial workflows. Final
+                  deliverables are agreed to the project specification.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <figure class="glass-panel rounded-2xl p-4 space-y-3">
+                  <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
+                      src="./assets/images/cad.avif" alt="Orthophoto base for spatial modeling" loading="lazy"
+                      class="w-full h-full object-cover" /></div>
+                  <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
+                      class="font-mono text-[#43e49a]">3D Mapping</span><span class="text-white/70">3D Mapping</span>
+                  </figcaption>
+                </figure>
+                <figure class="glass-panel rounded-2xl p-4 space-y-3">
+                  <div class="relative h-64 rounded-xl overflow-hidden border border-white/10 bg-[#0a1d26]"><img
+                      src="./assets/images/Storymaps.gif" alt="3D geospatial visualization for project context"
+                      loading="lazy" class="w-full h-full object-cover" /></div>
+                  <figcaption class="flex items-center justify-between gap-2 text-xs px-1"><span
+                      class="font-mono text-[#43e49a]">3D VISUALIZATION</span><span class="text-white/70">3D geospatial
+                      visualization for project context</span></figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="glass-panel rounded-3xl p-7 sm:p-10 space-y-6">
+              <div class="space-y-2"><span class="text-xs font-mono uppercase tracking-widest text-[#43e49a]">[TYPICAL
+                  DELIVERABLES]</span>
+                <h2 class="font-[family-name:var(--font-display)] font-black text-2xl sm:text-3xl text-white">Outputs
+                  aligned to the project specification.</h2>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>3D mapped features and models</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Terrain and surface representations</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Point-cloud-derived asset geometry</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>GIS/CAD-compatible outputs where scoped</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Model metadata and organization</span>
+                </li>
+                <li
+                  class="flex items-start gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3.5 text-sm text-white/85">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-circle-check w-4 h-4 text-[#43e49a] shrink-0 mt-0.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg><span>Visual and structural QA notes</span>
+                </li>
+              </ul>
+              <p class="text-xs text-white/55 leading-relaxed">The level of detail and measurement tolerances depend on
+                the supplied data and the intended application; these are established in the project specification.</p>
+              <div class="flex flex-wrap gap-3.5 pt-2"><a class="btn-premium-glow px-6 py-3.5 text-sm"
+                  href="./booking"><span>Book a consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-4 h-4">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg></a><a class="btn-glass-secondary px-6 py-3.5 text-sm"
+                  href="./contact#project-enquiry"><span>Contact GeoProcess Consulting</span></a></div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
   <footer class="relative z-20 border-t border-white/10 bg-[#041018] overflow-hidden">
@@ -459,34 +484,44 @@
               <circle cx="12" cy="12" r="2"></circle>
               <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
               <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
-            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span></div>
+            </svg><span>SPATIAL DATA · PROCESSED WITH PRECISION</span>
+          </div>
         </div>
         <div class="lg:col-span-3">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Services</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./lidar">LiDAR Processing</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./lidar">LiDAR Processing</a>
+            </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors"
                 href="./photogrammetry">Photogrammetry</a></li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./gis">GIS Mapping</a></li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./webgis">WebGIS</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./cad">CAD Conversion</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./bim">BIM / Scan-to-BIM</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./cad">CAD Conversion</a>
+            </li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./bim">BIM / Scan-to-BIM</a>
+            </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./mobile-mapping">Mobile
                 Mapping</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./3d-mapping">3D Mapping</a></li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./3d-mapping">3D Mapping</a>
+            </li>
           </ul>
         </div>
         <div class="lg:col-span-2">
           <h3 class="text-xs font-mono uppercase tracking-widest text-[#43e49a] mb-4">Explore</h3>
           <ul class="space-y-2.5 text-sm">
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./index">Home</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./about">About GeoProcess</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./services">All Services</a></li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./projects">Projects Portfolio</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./about">About GeoProcess</a>
             </li>
-            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./videos">Visual Workflows</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./services">All Services</a>
             </li>
-            <li><a href="./study" class="text-white/65 hover:text-[#43e49a] transition-colors">Geospatial Study Hub</a>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./projects">Projects
+                Portfolio</a>
+            </li>
+            <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./videos">Visual
+                Workflows</a>
+            </li>
+            <li><a href="./study" class="text-white/65 hover:text-[#43e49a] transition-colors">Geospatial Study
+                Hub</a>
             </li>
             <li><a class="text-white/65 hover:text-[#43e49a] transition-colors" href="./index#faqs">FAQs</a></li>
           </ul>
@@ -545,6 +580,7 @@
     </div>
   </footer>
   <script src="./js/site.js"></script>
+  <script src="./js/scroll-reveal.js" defer></script>
   <script src="./js/ai-config.js" defer></script>
   <script src="./js/ai-assistant.js" defer></script>
 </body>
